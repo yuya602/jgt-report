@@ -1,0 +1,820 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JGT 経営ダッシュボード｜令和8年 第一四半期</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Hiragino Kaku Gothic ProN','Meiryo',sans-serif;background:#edf0f5;color:#222;font-size:14px;}
+
+/* ── パスワード画面 ── */
+#pw-overlay{position:fixed;inset:0;background:#1e3a5f;z-index:99999;display:flex;align-items:center;justify-content:center;}
+#pw-box{background:#fff;border-radius:16px;padding:44px 36px;text-align:center;max-width:340px;width:90%;box-shadow:0 24px 60px rgba(0,0,0,.45);}
+#pw-logo{font-size:32px;font-weight:900;color:#1e3a5f;letter-spacing:.12em;margin-bottom:4px;}
+#pw-co{font-size:11px;color:#aaa;margin-bottom:6px;}
+#pw-ttl{font-size:15px;font-weight:700;color:#333;margin-bottom:28px;padding-bottom:20px;border-bottom:1px solid #eee;}
+#pw-label{font-size:12px;color:#888;margin-bottom:8px;}
+#pw-input{width:100%;padding:13px 16px;border:2px solid #dde3f0;border-radius:9px;font-size:18px;text-align:center;letter-spacing:.25em;outline:none;margin-bottom:12px;font-family:inherit;}
+#pw-input:focus{border-color:#4a90d9;}
+#pw-btn{width:100%;padding:13px;background:#1e3a5f;color:#fff;border:none;border-radius:9px;font-size:15px;font-weight:700;cursor:pointer;letter-spacing:.05em;}
+#pw-btn:hover{background:#2d5a8a;}
+#pw-err{color:#ba2b1e;font-size:12px;margin-top:10px;display:none;font-weight:700;}
+#pw-note{font-size:10px;color:#ccc;margin-top:20px;}
+
+/* ── ツールチップ ── */
+.iico{display:inline-flex;align-items:center;justify-content:center;width:15px;height:15px;border-radius:50%;background:#4a90d9;color:#fff;font-size:9px;font-weight:700;cursor:help;margin-left:5px;vertical-align:middle;flex-shrink:0;user-select:none;}
+.iico:hover{background:#1e3a5f;}
+.iico.xs{width:11px;height:11px;font-size:6px;margin-left:3px;}
+#ttip{position:fixed;display:none;background:#1e3a5f;color:#fff;padding:11px 14px;border-radius:9px;font-size:12px;line-height:1.75;max-width:290px;z-index:9999;box-shadow:0 6px 20px rgba(0,0,0,.3);pointer-events:none;border-left:4px solid #4a90d9;}
+
+.hdr{background:#1e3a5f;color:#fff;padding:16px 28px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;}
+.hdr h1{font-size:20px;letter-spacing:.04em;}
+.hdr-r{text-align:right;font-size:11px;color:#aac4e8;line-height:1.7;}
+
+.nav{background:#12243e;display:flex;}
+.nb{flex:1;padding:12px 4px;text-align:center;font-size:13px;font-weight:700;color:#7aa0cc;cursor:pointer;border:none;background:none;border-bottom:3px solid transparent;transition:.15s;}
+.nb.on{color:#fff;border-bottom:3px solid #4a90d9;background:rgba(255,255,255,.07);}
+
+.panel{display:none;} .panel.show{display:block;}
+.wrap{max-width:1320px;margin:0 auto;padding:16px 18px;}
+
+.card{background:#fff;border-radius:10px;padding:18px;box-shadow:0 2px 10px rgba(0,0,0,.07);height:100%;}
+.ct{font-size:13px;font-weight:700;color:#1e3a5f;margin-bottom:3px;}
+.cs{font-size:11px;color:#999;margin-bottom:12px;}
+
+/* KPI */
+.kpi4{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:14px;}
+.kpi{border-radius:10px;padding:14px;background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.07);border-left:5px solid;}
+.kpi.nv{border-color:#1e3a5f;} .kpi.nv .kv{color:#1e3a5f;}
+.kpi.gn{border-color:#1a6235;} .kpi.gn .kv{color:#1a6235;}
+.kpi.rd{border-color:#ba2b1e;} .kpi.rd .kv{color:#ba2b1e;}
+.kpi.or{border-color:#b86200;} .kpi.or .kv{color:#b86200;}
+.kl{font-size:11px;color:#888;margin-bottom:3px;}
+.kv{font-size:22px;font-weight:700;margin-bottom:2px;}
+.ks{font-size:11px;color:#aaa;}
+
+/* Grids */
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px;}
+.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;margin-bottom:14px;}
+.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:14px;}
+.mb14{margin-bottom:14px;}
+
+/* Table */
+table{width:100%;border-collapse:collapse;font-size:12px;}
+th{background:#1e3a5f;color:#fff;padding:7px 8px;text-align:center;font-size:11px;}
+td{padding:6px 8px;border-bottom:1px solid #f0f0f0;font-size:12px;}
+td.r{text-align:right;}
+td.lb{color:#555;}
+tr:nth-child(even) td{background:#fafafa;}
+.td-r{color:#ba2b1e;font-weight:700;}
+.td-g{color:#1a6235;font-weight:700;}
+.td-o{color:#b86200;font-weight:700;}
+.tfoot td{background:#1e3a5f!important;color:#fff;font-weight:700;}
+
+/* Progress */
+.pb-wrap{margin-bottom:10px;}
+.pb-l{display:flex;justify-content:space-between;font-size:11px;margin-bottom:3px;}
+.pb{height:18px;background:#edf0f5;border-radius:9px;overflow:hidden;}
+.pb-f{height:100%;border-radius:9px;display:flex;align-items:center;padding-left:8px;font-size:10px;font-weight:700;color:#fff;}
+
+/* Event cards */
+.ev{border-radius:7px;padding:9px 12px;font-size:11px;line-height:1.6;margin-bottom:8px;}
+.ev:last-child{margin-bottom:0;}
+.ev-r{background:#fff0ef;border-left:4px solid #ba2b1e;}
+.ev-o{background:#fff8ec;border-left:4px solid #b86200;}
+.ev-b{background:#edf4ff;border-left:4px solid #4a90d9;}
+.ev-g{background:#eaf7ee;border-left:4px solid #1a6235;}
+.ev-ttl{font-weight:700;margin-bottom:2px;}
+
+/* Legend */
+.leg{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:10px;}
+.leg-i{display:flex;align-items:center;gap:5px;font-size:11px;color:#555;}
+.leg-b{width:12px;height:12px;border-radius:2px;}
+.leg-l{width:20px;height:0;border-top:3px dashed;}
+
+/* Section header */
+.sec-hd{font-size:12px;font-weight:700;color:#555;margin-bottom:8px;padding-bottom:4px;border-bottom:2px solid #e8edf5;}
+
+.note{font-size:10px;color:#aaa;margin-top:6px;font-style:italic;}
+
+.footer{text-align:center;padding:18px;font-size:11px;color:#bbb;line-height:1.8;}
+
+@media(max-width:1000px){.kpi4,.g4{grid-template-columns:repeat(2,1fr);}.g3{grid-template-columns:1fr 1fr;}}
+@media(max-width:640px){
+  .kpi4,.g3,.g2,.g4{grid-template-columns:1fr;}
+  .hdr{padding:12px 14px;}
+  .hdr h1{font-size:16px;}
+  .hdr-r{font-size:10px;text-align:left;}
+  .wrap{padding:10px 10px;}
+  .card{padding:12px;}
+  .kv{font-size:18px;}
+  .ct{font-size:12px;}
+  .ks{font-size:10px;}
+  .iico:not(.xs){width:24px;height:24px;font-size:9px;touch-action:manipulation;}
+  .iico.xs{width:13px;height:13px;font-size:7px;}
+  .nav{overflow-x:auto;-webkit-overflow-scrolling:touch;}
+  .nb{font-size:10px;padding:11px 10px;white-space:nowrap;flex:0 0 auto;touch-action:manipulation;}
+  .card table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;width:100%;}
+  .sec-hd{font-size:11px;}
+  .pb-l{font-size:10px;}
+  #ttip{max-width:calc(100vw - 24px);}
+}
+</style>
+</head>
+<body>
+
+<div id="pw-overlay">
+  <div id="pw-box">
+    <div id="pw-logo">JGT</div>
+    <div id="pw-co">株式会社ジャパン・ゼネラル貿易</div>
+    <div id="pw-ttl">経営ダッシュボード｜令和8年 第一四半期</div>
+    <div id="pw-label">パスワードを入力してください</div>
+    <input type="password" id="pw-input" placeholder="••••••••" autocomplete="current-password">
+    <button id="pw-btn" onclick="checkPw()">開く</button>
+    <div id="pw-err">パスワードが違います</div>
+    <div id="pw-note">このページは関係者限定です</div>
+  </div>
+</div>
+
+<div class="hdr">
+  <div>
+    <h1>JGT 経営ダッシュボード</h1>
+    <div style="font-size:11px;color:#aac4e8;margin-top:3px;">株式会社ジャパン・ゼネラル貿易　令和8年 第一四半期（1〜3月）確定値</div>
+  </div>
+  <div class="hdr-r">出典：令和8年 1・2・3月 試算表（エプソン）＋ 第35期決算書<br>次回更新：令和8年5月（4月試算表入手後）</div>
+</div>
+
+<div class="nav">
+  <button class="nb on" onclick="show('q1',this)">Q1 合計（1〜3月）</button>
+  <button class="nb" onclick="show('m1',this)">1月 単月</button>
+  <button class="nb" onclick="show('m2',this)">2月 単月</button>
+  <button class="nb" onclick="show('m3',this)">3月 単月</button>
+  <button class="nb" onclick="show('yr',this)">前期実績（令和7年）</button>
+</div>
+
+<!-- ══════════════════════ Q1 パネル ══════════════════════ -->
+<div id="q1" class="panel show">
+<div class="wrap">
+
+  <div class="kpi4">
+    <div class="kpi nv"><div class="kl">Q1累計売上（1〜3月）<span class="iico" data-tip="今年の1〜3月に商品を売って得た売上の合計金額です（税抜き）。前年の同じ時期と比べることで、ビジネスが成長しているか縮んでいるかがわかります。">i</span></div><div class="kv">2,132万円</div><div class="ks">前年Q1：5,504万円 → 前年比 39%</div></div>
+    <div class="kpi or"><div class="kl">年間目標（1億1,000万）進捗<span class="iico" data-tip="今期（令和8年）の年間売上目標1億1,000万円に対して、Q1終了時点で何%達成できているかです。残り9ヶ月（4〜12月）でさらに8,868万円を稼ぐ必要があります。">i</span></div><div class="kv">19.4%</div><div class="ks">残9ヶ月で8,868万必要｜月984万ペース</div></div>
+    <div class="kpi rd"><div class="kl">損益分岐点まで（月次不足）<span class="iico" data-tip="「損益分岐点」とは、これだけ売れれば赤字にならないという月次の最低売上ラインのことです。現在の月売上（711万円）と損益分岐点（1,247万円）の差が「▲536万円」です。この差を埋めることが急務です。">i</span></div><div class="kv">▲536万/月</div><div class="ks">現状711万｜分岐点1,247万（前期費用ベース）</div></div>
+    <div class="kpi or"><div class="kl">鳥澤バンク 個人貸付（3月末）<span class="iico" data-tip="鳥澤バンクとは、哲也・智子の銀行預金を指します。海外TT送金など会社の支払いタイミングに合わせて一時的に会社へ資金移動し、売上の入金があれば随時戻すしくみです。目標は黒字化・内部留保の積み上げで、会社が自力で回せる体制をつくることです。">i</span></div><div class="kv">2,100万円</div><div class="ks">3月は売上好調で追加増加なし（±0）</div></div>
+  </div>
+
+  <!-- 月次売上グラフ -->
+  <div class="card mb14">
+    <div class="ct">月次売上推移｜前期（令和7年）vs 今期（令和8年）＋目標ライン</div>
+    <div class="cs">2月の前期高値（4,399万）はフジプレコン向けミキサー納入のスポット案件。3月は唯一前年超え（152%）。</div>
+    <div class="leg">
+      <div class="leg-i"><div class="leg-b" style="background:rgba(107,175,212,.6);"></div>前期実績（令和7年）</div>
+      <div class="leg-i"><div class="leg-b" style="background:#1e3a5f;"></div>今期実績（令和8年）</div>
+      <div class="leg-i"><div class="leg-l" style="border-color:#b86200;"></div>月次目標</div>
+      <div class="leg-i"><div class="leg-l" style="border-color:#ba2b1e; border-top-style:solid;"></div>損益分岐点（1,247万）</div>
+    </div>
+    <canvas id="q1_sales"></canvas>
+  </div>
+
+  <div class="g3">
+    <!-- 年間進捗 -->
+    <div class="card">
+      <div class="sec-hd">年間目標・損益分岐の達成状況<span class="iico" data-tip="今期（令和8年）の売上目標への進捗と、「赤字にならない最低ライン」（損益分岐点）の達成度を示します。棒グラフが100%を超えると黒字です。">i</span></div>
+      <div class="pb-wrap">
+        <div class="pb-l"><span>累計売上 <b>2,132万円</b></span><span style="color:#b86200;font-weight:700;">19.4%</span></div>
+        <div class="pb"><div class="pb-f" style="width:19.4%;background:#1e3a5f;">19.4%</div></div>
+        <div style="font-size:10px;color:#aaa;text-align:right;margin-top:2px;">目標：1億1,000万円</div>
+      </div>
+      <div class="pb-wrap">
+        <div class="pb-l"><span>損益分岐（前期費用313万ベース）<span class="iico" data-tip="前期（令和7年）にかかった月の固定費（313万円）をもとに計算した損益分岐点は月1,247万円です。現在の月売上711万円はその57%しかないため、赤字が続いています。">i</span></span><span style="color:#ba2b1e;font-weight:700;">57%</span></div>
+        <div class="pb"><div class="pb-f" style="width:57%;background:#ba2b1e;">57%</div></div>
+        <div style="font-size:10px;color:#aaa;text-align:right;margin-top:2px;">711万÷1,247万</div>
+      </div>
+      <div class="pb-wrap">
+        <div class="pb-l"><span style="font-size:11px;">損益分岐（今期費用195万ベース）<span class="iico" data-tip="今期Q1（1〜3月）の実際の月固定費（195万円）をもとに計算すると、損益分岐点は777万円/月です。現在の売上711万円との差は66万円。ただし7月・12月のボーナス時期に固定費が急増するため、楽観は禁物です。">i</span></span><span style="color:#1a6235;font-weight:700;">91.5%</span></div>
+        <div class="pb"><div class="pb-f" style="width:91.5%;background:#1a6235;">91.5%</div></div>
+        <div style="font-size:10px;color:#aaa;text-align:right;margin-top:2px;">711万÷777万</div>
+      </div>
+      <table style="margin-top:12px;">
+        <tr><th style="text-align:left;">項目</th><th>Q1実績</th><th>月平均</th></tr>
+        <tr><td class="lb">売上高</td><td class="r">2,132万</td><td class="r">711万</td></tr>
+        <tr><td class="lb">粗利（実績）<span class="iico" data-tip="売上から商品の仕入れ代金を引いた残りの金額。「稼ぎの源泉」です。この金額から固定費（販管費）を払います。粗利が販管費を上回れば黒字、下回れば赤字です。">i</span></td><td class="r">535万</td><td class="r">178万</td></tr>
+        <tr><td class="lb">粗利率<span class="iico" data-tip="売上に対して粗利が何%あるかを示します。JGTの今期実績は25.1%。つまり100万円売れても実際に費用として使えるのは約25万円です。前期は30.5%でした。5%以上低下しており、仕入れコストの見直しが必要です。">i</span></td><td class="r">25.1%</td><td class="r">—</td></tr>
+        <tr><td class="lb">販管費<span class="iico" data-tip="「販売費及び一般管理費」の略。人件費・家賃・保険料・接待費・税理士報酬など、会社を維持するためにかかる固定費の合計です。売上がゼロでもかかり続けます。">i</span></td><td class="r">584万</td><td class="r">195万</td></tr>
+        <tr><td class="lb" style="font-weight:700;">営業損益<span class="iico" data-tip="粗利から販管費を引いた金額。プラス（黒字）ならその月は利益が出ています。マイナス（▲）なら赤字で、その分だけ会社の財産が減ります。最も重要な経営指標のひとつです。">i</span></td><td class="r td-r">▲49万</td><td class="r td-r">▲16万/月</td></tr>
+      </table>
+    </div>
+
+    <!-- 販管費内訳 -->
+    <div class="card">
+      <div class="sec-hd">Q1 販管費の内訳（累計584万・月平均195万）<span class="iico" data-tip="販管費とは「販売費及び一般管理費」の略。会社を動かすためにかかる固定費の内訳を円グラフで示しています。人件費・家賃・接待費など、何にいくら使っているかが一目でわかります。">i</span></div>
+      <canvas id="q1_sga" height="210"></canvas>
+      <div class="note">※前期月平均313万より118万低い。主因：堀場さん勤務大幅減・ボーナス未発生</div>
+    </div>
+
+    <!-- 顧客別売上 -->
+    <div class="card">
+      <div class="sec-hd">Q1 売上の取引先別内訳<span class="iico" data-tip="Q1の売上合計2,132万円を、どのお客様から得たかで分けたグラフです。特定のお客様への依存度が高いと、そのお客様との取引が減ったとき売上が急落します（フジプレコンがなくなった今の状況がまさにそれです）。">i</span></div>
+      <canvas id="q1_cust" height="180"></canvas>
+      <table style="margin-top:10px;">
+        <tr><th style="text-align:left;">取引先</th><th>Q1売上</th><th>構成比</th><th>前年Q1</th></tr>
+        <tr><td class="lb">パワーアップジャパン</td><td class="r">1,708万</td><td class="r td-o">80.1%</td><td class="r">1,500万</td></tr>
+        <tr><td class="lb">ユージュアル</td><td class="r">119万</td><td class="r">5.6%</td><td class="r">—</td></tr>
+        <tr><td class="lb">清水</td><td class="r">55万</td><td class="r">2.6%</td><td class="r">—</td></tr>
+        <tr><td class="lb">丸重運送店</td><td class="r">55万</td><td class="r">2.6%</td><td class="r">—</td></tr>
+        <tr><td class="lb">マルイモール江戸川</td><td class="r">40万</td><td class="r">1.9%</td><td class="r">—</td></tr>
+        <tr><td class="lb">タイホー</td><td class="r">39万</td><td class="r">1.8%</td><td class="r">—</td></tr>
+        <tr><td class="lb">その他（小口）</td><td class="r">117万</td><td class="r">5.5%</td><td class="r">705万</td></tr>
+        <tr><td class="lb td-r">フジプレコン</td><td class="r td-r">0円</td><td class="r td-r">0%</td><td class="r td-r">3,299万</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <!-- 父の貸付 + 接待費 -->
+  <div class="g2">
+    <div class="card">
+      <div class="sec-hd">鳥澤バンク 個人貸付残高の推移<span class="iico" data-tip="鳥澤バンク（哲也・智子の個人預金）から会社への一時的な資金移動の累計残高です。売上入金のたびに返済されるしくみで、3月は返済が入り増加が止まりました。黒字化・内部留保の積み上げが進めば自然と縮小していきます。">i</span></div>
+      <canvas id="q1_loan" height="160"></canvas>
+      <div class="ev ev-o" style="margin-top:10px;"><div class="ev-ttl">2月に+400万（運転資金ブリッジ）</div>輸入仕入のTT送金タイミングで一時的に増加。3月は売上好調で増加が止まった。黒字化が続けば段階的に縮小できる。</div>
+    </div>
+    <div class="card">
+      <div class="sec-hd">接待交際費・旅費の Q1累計内訳（若鯱会関連を含む）<span class="iico" data-tip="接待交際費とは、取引先との食事・ゴルフ・贈り物などに使ったお金です。旅費交通費は出張・通勤にかかったお金です。「若鯱会」は名古屋商工会議所の若手経営者の交流会で、達哉さんが役員を務めており活動費が会社経費として計上されています。">i</span></div>
+      <canvas id="q1_entertain" height="160"></canvas>
+      <table style="margin-top:10px;">
+        <tr><th style="text-align:left;">内訳</th><th>Q1累計</th><th>月平均</th><th>前期月平均</th></tr>
+        <tr><td class="lb">取引先接待・進物</td><td class="r">30.7万</td><td class="r">10.2万</td><td class="r">—</td></tr>
+        <tr><td class="lb">法人会・若鯱会</td><td class="r td-o">6.9万</td><td class="r td-o">2.3万</td><td class="r">—</td></tr>
+        <tr><td class="lb">ゴルフプレー代</td><td class="r td-g">0円</td><td class="r td-g">0円</td><td class="r">—</td></tr>
+        <tr><td class="lb">旅費交通費（計）</td><td class="r">15.4万</td><td class="r">5.1万</td><td class="r">13.1万</td></tr>
+        <tr class="tfoot"><td>接待＋旅費 合計</td><td class="r">52.8万</td><td class="r">17.6万</td><td class="r">29.4万</td></tr>
+      </table>
+    </div>
+  </div>
+
+</div>
+</div>
+
+<!-- ══════════════════════ 月別共通テンプレート ══════════════════════ -->
+<!-- 1月 -->
+<div id="m1" class="panel">
+<div class="wrap">
+  <div class="kpi4">
+    <div class="kpi nv"><div class="kl">1月 売上高<span class="iico" data-tip="1月1日〜1月31日に商品を売って得た売上の合計（税抜き）です。">i</span></div><div class="kv">361万円</div><div class="ks">前年1月：475万円</div></div>
+    <div class="kpi or"><div class="kl">前年同月比<span class="iico" data-tip="去年の1月の売上（475万円）と比べて今年の1月の売上（361万円）が何%かを示します。100%なら去年と同じ水準、100%未満なら去年より売れていないことを意味します。">i</span></div><div class="kv">76%</div><div class="ks">▲114万円</div></div>
+    <div class="kpi rd"><div class="kl">損益分岐達成率（月次）<span class="iico" data-tip="「損益分岐点（1,247万円）」に対して、今月の売上（361万円）が何%届いているかです。この数字が100%を超えると黒字になります。29%は1,247万円の約3割しか売れていないことを意味します。">i</span></div><div class="kv">29%</div><div class="ks">361万÷損益分岐1,247万</div></div>
+    <div class="kpi or"><div class="kl">鳥澤バンク 個人貸付（1月末）<span class="iico" data-tip="鳥澤バンク（哲也・智子の個人預金）からの一時的な資金移動の残高です。1月は+100万の小幅増にとどまりました。売上入金のたびに随時返済するしくみで動いています。">i</span></div><div class="kv">1,700万円</div><div class="ks">前月比 +100万円（小幅）</div></div>
+  </div>
+
+  <!-- 今月 vs 前年 グラフ -->
+  <div class="card mb14">
+    <div class="ct">1月 売上 vs 前年同月 vs 損益分岐点</div>
+    <div class="cs">前年1月比76%。損益分岐点（1,247万）には886万円不足。今期Q1で最も売上が低い月。</div>
+    <canvas id="m1_bar"></canvas>
+  </div>
+
+  <div class="g3">
+    <!-- 損益サマリー -->
+    <div class="card">
+      <div class="sec-hd">損益サマリー<span class="iico" data-tip="その月の売上・粗利・販管費・損益をまとめた表です。「粗利」は売上から仕入れを引いた残り。「販管費」は固定費の合計。「営業損益」は粗利から販管費を引いた数字で、プラスなら黒字、▲（マイナス）なら赤字です。">i</span></div>
+      <table>
+        <tr><th style="text-align:left;">項目</th><th>今期1月</th><th>前年1月</th><th>増減</th></tr>
+        <tr><td class="lb">売上高</td><td class="r">361万</td><td class="r">475万</td><td class="r td-r">▲114万</td></tr>
+        <tr><td class="lb">粗利（推定25.1%）</td><td class="r">91万</td><td class="r">145万</td><td class="r td-r">▲54万</td></tr>
+        <tr><td class="lb">販管費</td><td class="r">232万</td><td class="r">222万</td><td class="r td-r">+10万</td></tr>
+        <tr><td class="lb">営業損益（推定）</td><td class="r td-r">▲141万</td><td class="r td-r">▲77万</td><td class="r td-r">▲64万悪化</td></tr>
+      </table>
+      <div style="margin-top:14px;">
+        <div class="pb-wrap">
+          <div class="pb-l"><span>損益分岐達成率</span><span style="color:#ba2b1e;font-weight:700;">29%（あと+886万）</span></div>
+          <div class="pb"><div class="pb-f" style="width:29%;background:#ba2b1e;">29%</div></div>
+        </div>
+        <div class="pb-wrap">
+          <div class="pb-l"><span>前年同月比</span><span style="color:#b86200;font-weight:700;">76%</span></div>
+          <div class="pb"><div class="pb-f" style="width:76%;background:#b86200;">76%</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 販管費内訳 -->
+    <div class="card">
+      <div class="sec-hd">販管費の内訳（合計232万円）<span class="iico" data-tip="今月の固定費（販管費）を項目ごとに棒グラフで示しています。青い棒が「今月の実績」、薄い棒が「Q1月平均（195万円）」です。Q1平均より高い項目は特に費用がかかった月です。">i</span></div>
+      <canvas id="m1_sga" height="200"></canvas>
+      <div class="note">※Q1月平均195万より高め。人件費が月144万と高い（前期比でも高水準）</div>
+    </div>
+
+    <!-- 財務状況 -->
+    <div class="card">
+      <div class="sec-hd">月末 財務状況<span class="iico" data-tip="月末時点での会社のお金の健康状態を示します。「現金・預金」は今すぐ使えるお金。「売掛金」は売ったがまだ入金されていないお金（翌月以降に入る予定）。「借入金」は返さないといけないお金です。">i</span></div>
+      <div class="pb-wrap" style="margin-bottom:12px;">
+        <div class="pb-l"><span>現金・預金</span><span style="font-weight:700;">1,944万円</span></div>
+        <div class="pb"><div class="pb-f" style="width:60%;background:#1e3a5f;"></div></div>
+      </div>
+      <table>
+        <tr><th colspan="3" style="text-align:left;">売掛金の内訳（<span class="iico" data-tip="「売掛金」とは、商品を売ったがまだお客様から代金を受け取っていない金額です。請求書は出しているが入金待ちの状態。翌月以降に現金として入ってくる予定ですが、相手が倒産すると回収できないリスクもあります。">i</span>1月末）</th></tr>
+        <tr><th style="text-align:left;">取引先</th><th>残高</th><th>前年同月</th></tr>
+        <tr><td class="lb">パワーアップジャパン</td><td class="r">482万</td><td class="r">422万</td></tr>
+        <tr><td class="lb td-o">フジプレコン</td><td class="r td-o">690万</td><td class="r">1,254万</td></tr>
+        <tr><td class="lb">ユージュアル</td><td class="r">36万</td><td class="r">28万</td></tr>
+        <tr><td class="lb">タイホー</td><td class="r">20万</td><td class="r">11万</td></tr>
+        <tr><td class="lb">その他</td><td class="r">81万</td><td class="r">0万</td></tr>
+        <tr class="tfoot"><td>売掛金 合計</td><td class="r">1,309万</td><td class="r">1,715万</td></tr>
+      </table>
+      <table style="margin-top:10px;">
+        <tr><th colspan="2" style="text-align:left;">借入金（<span class="iico" data-tip="会社が返さないといけないお金の一覧です。「コロナ特別貸付」はコロナ禍に国の保証で借りたお金で毎月返済中。「当座貸越」は銀行口座のマイナス（使いすぎた分）。「鳥澤バンク」は哲也・智子の個人預金から会社へ一時的に資金移動しているものです。売上入金で随時返済します。">i</span>1月末）</th></tr>
+        <tr><td class="lb">愛知銀行（コロナ貸付）</td><td class="r">1,357万</td></tr>
+        <tr><td class="lb">愛知銀行（当座貸越）</td><td class="r">500万</td></tr>
+        <tr><td class="lb td-o">鳥澤バンク</td><td class="r td-r">1,700万</td></tr>
+        <tr class="tfoot"><td>借入金 合計</td><td class="r">3,557万</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="g2">
+    <!-- 接待・旅費内訳 -->
+    <div class="card">
+      <div class="sec-hd">接待交際費・旅費の内訳<span class="iico" data-tip="「接待交際費」は取引先への食事・贈り物・ゴルフなど営業活動に使ったお金。「旅費交通費」は出張・通勤・移動にかかったお金です。「若鯱会」は名古屋商工会議所の若手経営者交流会で、達哉さんが役員をしており活動費が会社経費になっています。">i</span></div>
+      <canvas id="m1_entertain" height="160"></canvas>
+      <table style="margin-top:10px;">
+        <tr><th style="text-align:left;">接待交際費 内訳</th><th>金額</th><th style="text-align:left;">旅費交通費 内訳</th><th>金額</th></tr>
+        <tr><td class="lb">取引先接待・進物</td><td class="r">20.2万</td><td class="lb">有料道路</td><td class="r">0.9万</td></tr>
+        <tr><td class="lb td-o">法人会・若鯱会</td><td class="r td-o">3.9万</td><td class="lb">電車・タクシー</td><td class="r">0.7万</td></tr>
+        <tr><td class="lb td-g">ゴルフプレー代</td><td class="r td-g">0円</td><td class="lb">国内出張・宿泊</td><td class="r">2.0万</td></tr>
+        <tr class="tfoot"><td>接待費 計</td><td class="r">24.1万</td><td>通勤費・その他</td><td class="r">4.5万</td></tr>
+      </table>
+    </div>
+
+    <!-- 重要イベント -->
+    <div class="card">
+      <div class="sec-hd">重要イベント・注目ポイント<span class="iico" data-tip="その月に起きた重要な出来事や、次のアクションに関係するポイントをまとめています。赤色は危険・要対応、オレンジは注意、青は情報、緑はプラスの出来事を示します。">i</span></div>
+      <div class="ev ev-o"><div class="ev-ttl">大口輸入仕入が発生（542万円）</div>パワーアップジャパン向け輸入仕入が売上（361万）を上回る。差額は在庫として計上され、翌月以降に売上として計上される予定。</div>
+      <div class="ev ev-o"><div class="ev-ttl">フジプレコン売掛金690万が残存</div>前期分の売掛金が未回収の状態（2月に入金予定）。今期1月の新規売上はゼロ。</div>
+      <div class="ev ev-b"><div class="ev-ttl">鳥澤バンク +100万（小幅・安定）</div>12月末1,600万→1月末1,700万。1月は小幅な増加にとどまった。売上が安定すれば返済が進む見込み。</div>
+      <div class="ev ev-b"><div class="ev-ttl">売上の主力：パワーアップジャパン</div>1月売上361万のうち71%（257万）がパワーアップジャパン経由。1社依存の構造が続いている。</div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- 2月 -->
+<div id="m2" class="panel">
+<div class="wrap">
+  <div class="kpi4">
+    <div class="kpi nv"><div class="kl">2月 売上高<span class="iico" data-tip="2月1日〜2月28日に商品を売って得た売上の合計（税抜き）です。">i</span></div><div class="kv">811万円</div><div class="ks">前年2月：4,399万円</div></div>
+    <div class="kpi rd"><div class="kl">前年同月比<span class="iico" data-tip="去年の2月の売上（4,399万円）と比べて18%しかありません。ただし前年2月はフジプレコン向けのミキサー納入（スポット案件）で約3,900万円あったためです。811万円自体はJGTの通常の実力値に近いです。">i</span></div><div class="kv">18%</div><div class="ks">前年はミキサー大型案件（3,900万超）</div></div>
+    <div class="kpi or"><div class="kl">損益分岐達成率（月次）<span class="iico" data-tip="損益分岐点（1,247万円）に対して今月の売上（811万円）が65%届いています。100%に達するには、さらに436万円の売上が必要です。">i</span></div><div class="kv">65%</div><div class="ks">811万÷損益分岐1,247万</div></div>
+    <div class="kpi or"><div class="kl">鳥澤バンク 個人貸付（2月末）<span class="iico" data-tip="鳥澤バンクからの一時的な資金移動の残高です。2月はパワーアップジャパン向け輸入仕入のTT送金タイミングで+400万増加。3月の売上好調で増加が止まりました。黒字化が続けば縮小していきます。">i</span></div><div class="kv">2,100万円</div><div class="ks">前月比 +400万（輸入仕入TT送金）</div></div>
+  </div>
+
+  <div class="card mb14">
+    <div class="ct">2月 売上 vs 前年同月 vs 損益分岐点</div>
+    <div class="cs">前年2月比18%。ただし前年2月はミキサー大型案件（約3,900万）のスポット月。通常月の実力値として811万で判断すること。</div>
+    <canvas id="m2_bar"></canvas>
+  </div>
+
+  <div class="g3">
+    <div class="card">
+      <div class="sec-hd">損益サマリー<span class="iico" data-tip="その月の売上・粗利・販管費・損益をまとめた表です。「粗利」は売上から仕入れを引いた残り。「販管費」は固定費の合計。「営業損益」は粗利から販管費を引いた数字で、プラスなら黒字、▲（マイナス）なら赤字です。">i</span></div>
+      <table>
+        <tr><th style="text-align:left;">項目</th><th>今期2月</th><th>前年2月</th><th>増減</th></tr>
+        <tr><td class="lb">売上高</td><td class="r">811万</td><td class="r">4,399万</td><td class="r td-r">▲3,588万</td></tr>
+        <tr><td class="lb">粗利（推定25.1%）</td><td class="r">204万</td><td class="r">1,342万</td><td class="r td-r">▲1,138万</td></tr>
+        <tr><td class="lb">販管費</td><td class="r">259万</td><td class="r">—</td><td class="r">—</td></tr>
+        <tr><td class="lb">営業損益（推定）</td><td class="r td-r">▲55万</td><td class="r td-g">+1,000万超</td><td class="r td-r">大幅悪化</td></tr>
+      </table>
+      <div style="margin-top:14px;">
+        <div class="pb-wrap">
+          <div class="pb-l"><span>損益分岐達成率</span><span style="color:#b86200;font-weight:700;">65%（あと+436万）</span></div>
+          <div class="pb"><div class="pb-f" style="width:65%;background:#b86200;">65%</div></div>
+        </div>
+        <div class="pb-wrap">
+          <div class="pb-l"><span>前年同月比</span><span style="color:#ba2b1e;font-weight:700;">18%（特殊月との比較）</span></div>
+          <div class="pb"><div class="pb-f" style="width:18%;background:#ba2b1e;">18%</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="sec-hd">販管費の内訳（合計259万円）<span class="iico" data-tip="今月の固定費（販管費）を項目ごとに棒グラフで示しています。2月は税理士報酬（年間分41.9万円）が一括計上されたため「支払手数料」が突出しています。Q1月平均（195万）と比べると+64万多い月です。">i</span></div>
+      <canvas id="m2_sga" height="200"></canvas>
+      <div class="note">※2月に税理士報酬（41.9万）が計上。支払手数料が突出している。</div>
+    </div>
+
+    <div class="card">
+      <div class="sec-hd">月末 財務状況<span class="iico" data-tip="月末時点での会社のお金の健康状態を示します。「現金・預金」は今すぐ使えるお金。「売掛金」は売ったがまだ入金されていないお金（翌月以降に入る予定）。「借入金」は返さないといけないお金です。">i</span></div>
+      <div class="pb-wrap" style="margin-bottom:12px;">
+        <div class="pb-l"><span>現金・預金</span><span style="font-weight:700;">1,726万円</span></div>
+        <div class="pb"><div class="pb-f" style="width:54%;background:#1e3a5f;"></div></div>
+      </div>
+      <table>
+        <tr><th colspan="3" style="text-align:left;">売掛金の内訳（<span class="iico" data-tip="「売掛金」とは、商品を売ったがまだお客様から代金を受け取っていない金額です。請求書は出しているが入金待ちの状態。翌月以降に現金として入ってくる予定ですが、相手が倒産すると回収できないリスクもあります。">i</span>2月末）</th></tr>
+        <tr><th style="text-align:left;">取引先</th><th>残高</th><th>前年同月</th></tr>
+        <tr><td class="lb">パワーアップジャパン</td><td class="r">914万</td><td class="r">583万</td></tr>
+        <tr><td class="lb td-g">フジプレコン</td><td class="r td-g">0円 ✓回収</td><td class="r">1,179万</td></tr>
+        <tr><td class="lb">ユージュアル</td><td class="r">70万</td><td class="r">41万</td></tr>
+        <tr><td class="lb">タイホー</td><td class="r">19万</td><td class="r">16万</td></tr>
+        <tr><td class="lb">その他</td><td class="r">94万</td><td class="r">0万</td></tr>
+        <tr class="tfoot"><td>売掛金 合計</td><td class="r">1,097万</td><td class="r">1,819万</td></tr>
+      </table>
+      <table style="margin-top:10px;">
+        <tr><th colspan="2" style="text-align:left;">借入金（<span class="iico" data-tip="会社が返さないといけないお金の一覧です。「コロナ特別貸付」はコロナ禍に国の保証で借りたお金で毎月返済中。「当座貸越」は銀行口座のマイナス（使いすぎた分）。「鳥澤バンク」は哲也・智子の個人預金から会社へ一時的に資金移動しているものです。売上入金で随時返済します。">i</span>2月末）</th></tr>
+        <tr><td class="lb">愛知銀行（コロナ貸付）</td><td class="r">1,357万</td></tr>
+        <tr><td class="lb">愛知銀行（当座貸越）</td><td class="r">500万</td></tr>
+        <tr><td class="lb td-o">鳥澤バンク</td><td class="r td-r">2,100万</td></tr>
+        <tr class="tfoot"><td>借入金 合計</td><td class="r">3,957万</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="g2">
+    <div class="card">
+      <div class="sec-hd">接待交際費・旅費の内訳<span class="iico" data-tip="「接待交際費」は取引先への食事・贈り物・ゴルフなど営業活動に使ったお金。「旅費交通費」は出張・通勤・移動にかかったお金です。「若鯱会」は名古屋商工会議所の若手経営者交流会で、達哉さんが役員をしており活動費が会社経費になっています。">i</span></div>
+      <canvas id="m2_entertain" height="160"></canvas>
+      <table style="margin-top:10px;">
+        <tr><th style="text-align:left;">接待交際費 内訳</th><th>金額</th><th style="text-align:left;">旅費交通費 内訳</th><th>金額</th></tr>
+        <tr><td class="lb">取引先接待・進物</td><td class="r">10.5万</td><td class="lb">電車・タクシー</td><td class="r">2.4万</td></tr>
+        <tr><td class="lb td-o">法人会・若鯱会</td><td class="r td-o">3.0万</td><td class="lb">国内出張・宿泊</td><td class="r">2.0万</td></tr>
+        <tr><td class="lb td-g">ゴルフプレー代</td><td class="r td-g">0円</td><td class="lb">通勤費</td><td class="r">2.2万</td></tr>
+        <tr class="tfoot"><td>接待費 計</td><td class="r">13.5万</td><td>旅費計</td><td class="r">6.8万</td></tr>
+      </table>
+    </div>
+
+    <div class="card">
+      <div class="sec-hd">重要イベント・注目ポイント<span class="iico" data-tip="その月に起きた重要な出来事や、次のアクションに関係するポイントをまとめています。赤色は危険・要対応、オレンジは注意、青は情報、緑はプラスの出来事を示します。">i</span></div>
+      <div class="ev ev-r"><div class="ev-ttl">フジプレコン売掛金が0円に確定</div>1月末690万円→2月末0円。前期分の売掛金が入金完了。今期（令和8年）の新規売上はゼロ。3ヶ月連続でフジプレコンからの受注なし。</div>
+      <div class="ev ev-o"><div class="ev-ttl">鳥澤バンク +400万（輸入仕入ブリッジ）</div>1,700万→2,100万。パワーアップジャパン向け輸入仕入のTT送金タイミングで増加。3月の売上入金で増加が止まった。</div>
+      <div class="ev ev-b"><div class="ev-ttl">BlueMagiicからの新規仕入（226万円）</div>新しい仕入先からの取引が開始。GRANOTT関連の新商品と推定。新たなビジネスの芽として要注目。</div>
+      <div class="ev ev-o"><div class="ev-ttl">税理士報酬が2月に一括計上</div>年間報酬418,744円が2月に計上。支払手数料が単月48万と突出している理由。四半期ごとの計上に変更を検討すると月次が平準化する。</div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- 3月 -->
+<div id="m3" class="panel">
+<div class="wrap">
+  <div class="kpi4">
+    <div class="kpi gn"><div class="kl">3月 売上高<span class="iico" data-tip="3月1日〜3月31日の売上合計（税抜き）。Q1（1〜3月）で最も売上が高い月です。">i</span></div><div class="kv">961万円</div><div class="ks">前年3月：631万円</div></div>
+    <div class="kpi gn"><div class="kl">前年同月比<span class="iico" data-tip="前年3月（631万円）の約1.5倍の売上。Q1で唯一前年を上回りました。フジプレコンなしでこの数字が出たのは良い兆候です。">i</span></div><div class="kv">152%</div><div class="ks">Q1で唯一前年超え ✓</div></div>
+    <div class="kpi or"><div class="kl">損益分岐達成率（月次）<span class="iico" data-tip="損益分岐点（1,247万円）に対して77%届いています。前期費用ベースでは赤字ですが、今期Q1の実際の固定費（777万円）ベースなら黒字圏内です。">i</span></div><div class="kv">77%</div><div class="ks">961万÷損益分岐1,247万</div></div>
+    <div class="kpi gn"><div class="kl">鳥澤バンク 個人貸付（3月末）<span class="iico" data-tip="3月は売上好調で鳥澤バンクへの追加移動がゼロ。黒字月が続けば返済が進み残高が縮小します。目標は内部留保の積み上げで、会社が自力で回る体制をつくることです。">i</span></div><div class="kv">2,100万円</div><div class="ks">前月比 ±0（増加ストップ ✓）</div></div>
+  </div>
+
+  <div class="card mb14">
+    <div class="ct">3月 売上 vs 前年同月 vs 損益分岐点</div>
+    <div class="cs">前年比152%。Q1で唯一前年を上回った月。損益分岐点（1,247万）には286万不足だが、今期費用ベース（777万）では+184万の余裕。</div>
+    <canvas id="m3_bar"></canvas>
+  </div>
+
+  <div class="g3">
+    <div class="card">
+      <div class="sec-hd">損益サマリー<span class="iico" data-tip="その月の売上・粗利・販管費・損益をまとめた表です。「粗利」は売上から仕入れを引いた残り。「販管費」は固定費の合計。「営業損益」は粗利から販管費を引いた数字で、プラスなら黒字、▲（マイナス）なら赤字です。">i</span></div>
+      <table>
+        <tr><th style="text-align:left;">項目</th><th>今期3月</th><th>前年3月</th><th>増減</th></tr>
+        <tr><td class="lb">売上高</td><td class="r">961万</td><td class="r">631万</td><td class="r td-g">+330万</td></tr>
+        <tr><td class="lb">粗利（推定25.1%）</td><td class="r">241万</td><td class="r">193万</td><td class="r td-g">+48万</td></tr>
+        <tr><td class="lb">販管費</td><td class="r">92万</td><td class="r">—</td><td class="r">—</td></tr>
+        <tr><td class="lb">営業損益（推定）</td><td class="r td-g">+149万</td><td class="r">—</td><td class="r td-g">回復</td></tr>
+      </table>
+      <div style="margin-top:14px;">
+        <div class="pb-wrap">
+          <div class="pb-l"><span>損益分岐達成率（前期費用ベース）</span><span style="color:#b86200;font-weight:700;">77%（あと+286万）</span></div>
+          <div class="pb"><div class="pb-f" style="width:77%;background:#b86200;">77%</div></div>
+        </div>
+        <div class="pb-wrap">
+          <div class="pb-l"><span>損益分岐達成率（今期費用ベース）</span><span style="color:#1a6235;font-weight:700;">124%（黒字！）</span></div>
+          <div class="pb"><div class="pb-f" style="width:100%;background:#1a6235;">黒字圏</div></div>
+        </div>
+        <div class="pb-wrap">
+          <div class="pb-l"><span>前年同月比</span><span style="color:#1a6235;font-weight:700;">152%</span></div>
+          <div class="pb"><div class="pb-f" style="width:100%;background:#1a6235;">152%</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="sec-hd">販管費の内訳（合計92万円）<span class="iico" data-tip="3月は接待費・税理士報酬などの費用計上がなく、見かけ上92万円と非常に低くなっています。これは試算表の「計上タイミング」の問題で、実際の月次コストはQ1月平均（195万円）で考えるのが正確です。">i</span></div>
+      <canvas id="m3_sga" height="200"></canvas>
+      <div class="note">※3月は接待費・税理士報酬等の計上がなく92万と低い。4月試算表で繰越計上の有無を確認要。Q1月平均（195万）が実態に近い。</div>
+    </div>
+
+    <div class="card">
+      <div class="sec-hd">月末 財務状況<span class="iico" data-tip="月末時点での会社のお金の健康状態を示します。「現金・預金」は今すぐ使えるお金。「売掛金」は売ったがまだ入金されていないお金（翌月以降に入る予定）。「借入金」は返さないといけないお金です。">i</span></div>
+      <div class="pb-wrap" style="margin-bottom:12px;">
+        <div class="pb-l"><span>現金・預金</span><span style="font-weight:700;">2,468万円</span></div>
+        <div class="pb"><div class="pb-f" style="width:75%;background:#1e3a5f;"></div></div>
+      </div>
+      <table>
+        <tr><th colspan="3" style="text-align:left;">売掛金の内訳（<span class="iico" data-tip="「売掛金」とは、商品を売ったがまだお客様から代金を受け取っていない金額です。請求書は出しているが入金待ちの状態。翌月以降に現金として入ってくる予定ですが、相手が倒産すると回収できないリスクもあります。">i</span>3月末）</th></tr>
+        <tr><th style="text-align:left;">取引先</th><th>残高</th><th>前年同月</th></tr>
+        <tr><td class="lb">パワーアップジャパン</td><td class="r">1,080万</td><td class="r">626万</td></tr>
+        <tr><td class="lb td-g">フジプレコン</td><td class="r td-g">0円</td><td class="r">690万</td></tr>
+        <tr><td class="lb">ユージュアル</td><td class="r">119万</td><td class="r">28万</td></tr>
+        <tr><td class="lb">タイホー</td><td class="r">36万</td><td class="r">8万</td></tr>
+        <tr><td class="lb">その他</td><td class="r">60万</td><td class="r">44万</td></tr>
+        <tr class="tfoot"><td>売掛金 合計</td><td class="r">1,295万</td><td class="r">1,396万</td></tr>
+      </table>
+      <table style="margin-top:10px;">
+        <tr><th colspan="2" style="text-align:left;">借入金（<span class="iico" data-tip="会社が返さないといけないお金の一覧です。「コロナ特別貸付」はコロナ禍に国の保証で借りたお金で毎月返済中。「当座貸越」は銀行口座のマイナス（使いすぎた分）。「鳥澤バンク」は哲也・智子の個人預金から会社へ一時的に資金移動しているものです。売上入金で随時返済します。">i</span>3月末）</th></tr>
+        <tr><td class="lb">愛知銀行（コロナ貸付）</td><td class="r">1,334万</td></tr>
+        <tr><td class="lb">愛知銀行（当座貸越）</td><td class="r">500万</td></tr>
+        <tr><td class="lb td-o">鳥澤バンク</td><td class="r td-r">2,100万</td></tr>
+        <tr class="tfoot"><td>借入金 合計</td><td class="r">3,934万</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="g2">
+    <div class="card">
+      <div class="sec-hd">接待交際費・旅費の内訳<span class="iico" data-tip="「接待交際費」は取引先への食事・贈り物・ゴルフなど営業活動に使ったお金。「旅費交通費」は出張・通勤・移動にかかったお金です。「若鯱会」は名古屋商工会議所の若手経営者交流会で、達哉さんが役員をしており活動費が会社経費になっています。">i</span></div>
+      <canvas id="m3_entertain" height="160"></canvas>
+      <table style="margin-top:10px;">
+        <tr><th style="text-align:left;">接待交際費 内訳</th><th>金額</th><th style="text-align:left;">旅費交通費 内訳</th><th>金額</th></tr>
+        <tr><td class="lb">取引先接待・進物</td><td class="r td-g">0円</td><td class="lb">有料道路</td><td class="r">0.5万</td></tr>
+        <tr><td class="lb td-g">法人会・若鯱会</td><td class="r td-g">0円</td><td class="lb">その他</td><td class="r">0円</td></tr>
+        <tr><td class="lb td-g">ゴルフプレー代</td><td class="r td-g">0円</td><td class="lb">—</td><td class="r">—</td></tr>
+        <tr class="tfoot"><td>接待費 計</td><td class="r td-g">0円</td><td>旅費計</td><td class="r">0.5万</td></tr>
+      </table>
+      <div class="ev ev-b" style="margin-top:8px;"><div class="ev-ttl">3月の接待・旅費がほぼゼロ</div>試算表の計上タイミングにより3月は費用計上が少ない。実際の費用はQ1合計（接待37.6万・旅費15.4万）を3で割った月平均で判断すること。</div>
+    </div>
+
+    <div class="card">
+      <div class="sec-hd">重要イベント・注目ポイント<span class="iico" data-tip="その月に起きた重要な出来事や、次のアクションに関係するポイントをまとめています。赤色は危険・要対応、オレンジは注意、青は情報、緑はプラスの出来事を示します。">i</span></div>
+      <div class="ev ev-g"><div class="ev-ttl">売上が前年比152%！Q1唯一のプラス月</div>前年3月631万→今期961万。+330万の増加。フジプレコン依存がなかった月なので、これがJGTの「通常の実力」に近い水準かもしれない。</div>
+      <div class="ev ev-b"><div class="ev-ttl">フジプレコン向け売上は引き続きゼロ</div>今期1〜3月を通じてフジプレコンへの新規売上がなかったことが確定。ただし関係は継続中。リニア（2034年〜）に向けた非鉄道系営業が最優先課題。</div>
+      <div class="ev ev-g"><div class="ev-ttl">鳥澤バンク 増加ストップ ✓（2,100万で安定）</div>3月は売上好調で追加移動ゼロ。黒字月が続くほど返済が進み残高が縮小する。今後の黒字化・内部留保の積み上げが最優先課題。</div>
+      <div class="ev ev-o"><div class="ev-ttl">3月末の純資産が1,536万円に低下</div>前年同期1,649万→今期1,536万（▲113万）。借入金（父含む）が純資産を大幅に上回る状態が続いている。</div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- ══════════════════════ 前期実績（令和7年）パネル ══════════════════════ -->
+<div id="yr" class="panel">
+<div class="wrap">
+
+  <div class="kpi4">
+    <div class="kpi nv"><div class="kl">年間売上高（令和7年）<span class="iico" data-tip="第35期（令和7年1月〜12月）の年間売上合計です。2月のフジプレコン向けスカコ社製ミキサー納入（推定3,299万超・スポット大型案件）が含まれています。この1件を除いた通常月の実力値は月平均約639万円です。">i</span></div><div class="kv">1億1,426万円</div><div class="ks">月平均952万（全体）｜639万（2月スポット除き）</div></div>
+    <div class="kpi rd"><div class="kl">売上総利益（粗利）<span class="iico" data-tip="売上から仕入・原価を引いた残りの利益です。第35期の粗利率は30.5%で、今期（令和8年）Q1の25.1%より高い水準です。売上規模は大きくても、販管費（3,754万）が粗利（3,489万）を超えたため赤字になりました。">i</span></div><div class="kv">3,489万円</div><div class="ks">粗利率 30.5%｜売上原価 7,936万円</div></div>
+    <div class="kpi rd"><div class="kl">営業利益<span class="iico" data-tip="粗利から販売費・一般管理費（人件費・家賃など）を引いた本業の利益です。▲264万円は、粗利（3,489万）が販管費（3,754万）に265万円届かなかったことを意味します。売上規模の不足が主因です。">i</span></div><div class="kv">▲264万円</div><div class="ks">販管費 3,754万（月平均313万）が粗利超過</div></div>
+    <div class="kpi rd"><div class="kl">当期純利益<span class="iico" data-tip="税金・営業外損益を含めた最終的な損益です。営業赤字264万に対し、雑収入（203万）や貸倒引当金戻入（32万）で一部補填されました。最終損失は▲61万円。純資産は前期首1,624万→期末1,563万に減少しました。">i</span></div><div class="kv">▲61万円</div><div class="ks">純資産：期首1,624万 → 期末1,563万</div></div>
+  </div>
+
+  <div class="card mb14">
+    <div class="ct">前期（令和7年）月次売上推移｜全12ヶ月</div>
+    <div class="cs">12ヶ月平均は952万円。ただし2月はフジプレコン向けスポット案件（推定3,299万超）が大半を占めるため、これを除いた月平均は639万円。12月大型入荷（1,796万）は年間最高。</div>
+    <div class="leg">
+      <div class="leg-i"><div class="leg-b" style="background:#1e3a5f;"></div>前期実績（令和7年）</div>
+      <div class="leg-i"><div class="leg-l" style="border-color:#ba2b1e;border-top-style:solid;"></div>損益分岐点（前期費用ベース 1,247万）</div>
+      <div class="leg-i"><div class="leg-l" style="border-color:#1a6235;border-top-style:solid;"></div>12ヶ月平均（952万）</div>
+      <div class="leg-i"><div class="leg-l" style="border-color:#b86200;"></div>2月除き平均（639万）</div>
+    </div>
+    <canvas id="yr_sales"></canvas>
+  </div>
+
+  <div class="g3">
+    <div class="card">
+      <div class="sec-hd">損益計算書サマリー（第35期 令和7年1〜12月）<span class="iico" data-tip="第35期の損益全体をまとめた表です。「粗利」は売上から仕入を引いた残り、「販管費」は会社を維持するためにかかる固定費の合計。粗利が販管費を下回ると営業赤字になります。今期は粗利が265万円届きませんでした。">i</span></div>
+      <table>
+        <tr><th style="text-align:left;">科目</th><th>金額</th><th>対売上比</th></tr>
+        <tr><td class="lb">売上高<span class="iico xs" data-tip="商品を売って得た収入の合計（税抜き）。商品売上高（1億1,395万）＋輸出売上高（33万）から売上値引（△24,430円）を差し引いた確定値です。">i</span></td><td class="r">11,426万</td><td class="r">100.0%</td></tr>
+        <tr><td class="lb">売上原価<span class="iico xs" data-tip="売った商品の仕入れにかかった費用。期首在庫（325万）＋当期仕入（8,346万）から期末在庫（736万）を差し引いた金額です。輸入仕入高（8,011万）が大半を占めます。">i</span></td><td class="r td-r">7,936万</td><td class="r td-r">69.5%</td></tr>
+        <tr><td class="lb" style="font-weight:700;">売上総利益（粗利）<span class="iico xs" data-tip="売上高から売上原価を引いた「荒利益」。粗利率30.5%は、100万円売るごとに30.5万円の粗利が残る計算です。この粗利から販管費（固定費）を支払います。粗利が販管費を上回れば営業黒字、下回れば赤字です。">i</span></td><td class="r td-g" style="font-weight:700;">3,489万</td><td class="r td-g" style="font-weight:700;">30.5%</td></tr>
+        <tr><td class="lb">販売費及び一般管理費<span class="iico xs" data-tip="会社を維持するためにかかる固定費の合計。売上がゼロでも毎月かかり続けます。給料・賞与（1,953万・52%）が最大で、法定福利費（277万）・賃借料（239万）・接待交際費（195万）などが続きます。月平均313万円です。">i</span></td><td class="r">3,754万</td><td class="r">32.9%</td></tr>
+        <tr><td class="lb" style="font-weight:700;">営業利益<span class="iico xs" data-tip="粗利から販管費を引いた「本業の損益」。マイナスは本業が赤字を意味します。粗利（3,489万）が販管費（3,754万）を265万円下回ったため▲264万となりました。売上規模の不足が主因です。">i</span></td><td class="r td-r" style="font-weight:700;">▲264万</td><td class="r td-r" style="font-weight:700;">▲2.3%</td></tr>
+        <tr><td class="lb">営業外収益<span class="iico xs" data-tip="本業以外で得た収入。主に雑収入（203万円）と受取利息（22,485円）。雑収入には補助金・助成金や会計調整等が含まれます。毎期発生するとは限りません。">i</span></td><td class="r td-g">+205万</td><td class="r">—</td></tr>
+        <tr><td class="lb">営業外費用<span class="iico xs" data-tip="本業以外で発生した費用。コロナ特別貸付・当座貸越に対する支払利息・割引料（268,444円）です。借入残高が減れば利息負担も軽くなります。">i</span></td><td class="r">▲27万</td><td class="r">—</td></tr>
+        <tr><td class="lb" style="font-weight:700;">経常利益<span class="iico xs" data-tip="営業利益に営業外の収支を加えた損益。毎年継続して発生する通常の事業活動全体を反映しており、企業の実力を示す最重要指標とされます。特別損益や税金は含みません。">i</span></td><td class="r td-r" style="font-weight:700;">▲86万</td><td class="r td-r" style="font-weight:700;">▲0.8%</td></tr>
+        <tr><td class="lb">特別利益（貸倒引当金戻入）<span class="iico xs" data-tip="過去に「回収できないかもしれない」として積み立てた貸倒引当金が不要になり、利益として戻ってきた金額（320,000円）。毎年発生するものではない一時的な項目です。">i</span></td><td class="r td-g">+32万</td><td class="r">—</td></tr>
+        <tr><td class="lb">法人税等充当額<span class="iico xs" data-tip="当期の法人税・住民税・事業税の合計（71,000円）。赤字決算でも最低限の税金（法人住民税の均等割など）が発生します。今期は損失が小さいため税負担も軽微です。">i</span></td><td class="r">▲7万</td><td class="r">—</td></tr>
+        <tr class="tfoot"><td>当期純利益<span class="iico xs" data-tip="すべての収益・費用・税金を考慮した最終的な損益。▲61万円は純損失を意味し、この分だけ純資産（自己資本）が減少しました。前期首1,624万円→期末1,563万円へと減少しています。">i</span></td><td class="r">▲61万</td><td class="r">—</td></tr>
+      </table>
+      <div style="margin-top:12px;">
+        <div class="pb-wrap">
+          <div class="pb-l"><span>粗利率 30.5%</span><span style="color:#1a6235;font-weight:700;">3,489万 / 11,426万</span></div>
+          <div class="pb"><div class="pb-f" style="width:30.5%;background:#1a6235;">30.5%</div></div>
+        </div>
+        <div class="pb-wrap">
+          <div class="pb-l"><span>販管費率 32.9%</span><span style="color:#ba2b1e;font-weight:700;">粗利を2.4%超過</span></div>
+          <div class="pb"><div class="pb-f" style="width:32.9%;background:#ba2b1e;">32.9%</div></div>
+        </div>
+      </div>
+      <div class="note">※売上高・粗利・販管費・純利益はすべて第35期決算書の確定数値。</div>
+    </div>
+
+    <div class="card">
+      <div class="sec-hd">販売費・一般管理費の内訳（年間3,754万円）<span class="iico" data-tip="第35期の年間販管費を費目別に示したグラフです。月平均313万円のうち給料・賞与だけで163万円（52%）を占めます。人件費の割合が高い構造は、売上が下がっても固定費は変わらないことを意味します。">i</span></div>
+      <canvas id="yr_sga" height="220"></canvas>
+      <table style="margin-top:10px;">
+        <tr><th style="text-align:left;">費目</th><th>年間</th><th>月平均</th></tr>
+        <tr><td class="lb">給料・賞与</td><td class="r">1,953万</td><td class="r">163万</td></tr>
+        <tr><td class="lb">法定福利費</td><td class="r">277万</td><td class="r">23万</td></tr>
+        <tr><td class="lb">賃借料（家賃等）</td><td class="r">239万</td><td class="r">20万</td></tr>
+        <tr><td class="lb">接待交際費</td><td class="r">195万</td><td class="r">16万</td></tr>
+        <tr><td class="lb">旅費交通費</td><td class="r">157万</td><td class="r">13万</td></tr>
+        <tr><td class="lb">支払保険料</td><td class="r">132万</td><td class="r">11万</td></tr>
+        <tr><td class="lb">運賃</td><td class="r">131万</td><td class="r">11万</td></tr>
+        <tr><td class="lb">支払手数料</td><td class="r">127万</td><td class="r">11万</td></tr>
+        <tr><td class="lb">広告宣伝費</td><td class="r">94万</td><td class="r">8万</td></tr>
+        <tr><td class="lb">その他（雑費・減価償却等）</td><td class="r">449万</td><td class="r">37万</td></tr>
+        <tr class="tfoot"><td>合計</td><td class="r">3,754万</td><td class="r">313万</td></tr>
+      </table>
+    </div>
+
+    <div class="card">
+      <div class="sec-hd">貸借対照表ハイライト（令和7年12月31日末）<span class="iico" data-tip="期末時点での会社の財産（資産）と借金（負債）・自己資本（純資産）の状態です。「現金・預金」はすぐ使えるお金、「売掛金」は売ったがまだ入金されていないお金、「純資産」は会社の正味の財産です。非債務超過（純資産プラス）の状態を維持しています。">i</span></div>
+      <div class="pb-wrap">
+        <div class="pb-l"><span>現金・預金</span><span style="font-weight:700;">1,730万円</span></div>
+        <div class="pb"><div class="pb-f" style="width:31%;background:#1e3a5f;"></div></div>
+      </div>
+      <div class="pb-wrap">
+        <div class="pb-l"><span>売掛金（純額）</span><span style="font-weight:700;">約1,948万円</span></div>
+        <div class="pb"><div class="pb-f" style="width:35%;background:#2d5a8a;"></div></div>
+      </div>
+      <div class="pb-wrap">
+        <div class="pb-l"><span>棚卸資産（在庫）</span><span style="font-weight:700;">736万円</span></div>
+        <div class="pb"><div class="pb-f" style="width:13%;background:#3d7abf;"></div></div>
+      </div>
+      <table style="margin-top:12px;">
+        <tr><th style="text-align:left;">科目</th><th>金額</th><th>備考</th></tr>
+        <tr><td class="lb" style="font-weight:700;">総資産</td><td class="r" style="font-weight:700;">5,523万</td><td class="r">—</td></tr>
+        <tr><td class="lb">　現金・預金</td><td class="r">1,730万</td><td class="r">—</td></tr>
+        <tr><td class="lb">　売掛金（純額）</td><td class="r">約1,948万</td><td class="r">—</td></tr>
+        <tr><td class="lb">　棚卸資産</td><td class="r">736万</td><td class="r">ハンドルロック等</td></tr>
+        <tr><td class="lb">負債合計</td><td class="r td-r">3,959万</td><td class="r">—</td></tr>
+        <tr><td class="lb td-o">　鳥澤バンク（個人貸付）</td><td class="r td-o">1,600万</td><td class="r">令和7年12月末</td></tr>
+        <tr class="tfoot"><td>純資産</td><td class="r">1,563万</td><td class="r">前期首1,624万→▲61万</td></tr>
+      </table>
+      <div class="note">※純資産は前期首1,624万円から当期純損失▲61万円で減少。非債務超過。</div>
+    </div>
+  </div>
+
+  <div class="g2">
+    <div class="card">
+      <div class="sec-hd">四半期別売上比較（前期 vs 今期）<span class="iico" data-tip="前期（令和7年）の四半期別売上と今期（令和8年）の確定分（Q1のみ）を比較したグラフです。前期Q1が5,505万と突出して高い理由は2月のフジプレコン大型スポット案件（推定3,299万超）です。今期Q1は2,132万で前年比39%です。">i</span></div>
+      <canvas id="yr_quarter" height="200"></canvas>
+      <table style="margin-top:10px;">
+        <tr><th style="text-align:left;">四半期</th><th>前期（令和7年）</th><th>今期（令和8年）</th><th>前年比</th></tr>
+        <tr><td class="lb">Q1（1〜3月）</td><td class="r">5,505万</td><td class="r td-r">2,132万</td><td class="r td-r">39%</td></tr>
+        <tr><td class="lb">Q2（4〜6月）</td><td class="r">2,022万</td><td class="r">—（未確定）</td><td class="r">—</td></tr>
+        <tr><td class="lb">Q3（7〜9月）</td><td class="r">1,091万</td><td class="r">—（未確定）</td><td class="r">—</td></tr>
+        <tr><td class="lb">Q4（10〜12月）</td><td class="r">2,809万</td><td class="r">—（未確定）</td><td class="r">—</td></tr>
+        <tr class="tfoot"><td>年計</td><td class="r">11,426万</td><td class="r">2,132万（Q1のみ）</td><td class="r">—</td></tr>
+      </table>
+    </div>
+
+    <div class="card">
+      <div class="sec-hd">前期の評価と翌期（令和8年）への課題<span class="iico" data-tip="前期（令和7年）を振り返り、翌期に何をすべきかをまとめています。赤はリスク・要対応、オレンジは注意、青は情報、緑はプラス評価です。">i</span></div>
+      <div class="ev ev-r"><div class="ev-ttl">フジプレコン1社依存の崩壊（今期▲7,000万超）</div>前期売上11,426万の大半をJボーン×フジプレコン取引が占めていた。今期この柱がゼロとなり前年比39%に急落。1社依存の構造リスクが顕在化した。非鉄道系への新規営業が最優先。</div>
+      <div class="ev ev-o"><div class="ev-ttl">鳥澤バンクが期末1,600万に拡大</div>令和7年を通じて運転資金不足を個人預金で補填し続けた。黒字化・内部留保の積み上げによる自立が中長期の最重要課題。</div>
+      <div class="ev ev-b"><div class="ev-ttl">2月スポット案件（推定3,299万超）が年間を支えた</div>フジプレコン向けスカコ社製ミキサーの大型単発案件。この1件が年間売上の約29%を占めた。「通常月の実力値」は月平均約639万（2月除き）。</div>
+      <div class="ev ev-g"><div class="ev-ttl">粗利率30.5%は健全な水準</div>仕入コスト管理はできており問題は売上規模の不足。粗利率を維持しつつ月次売上を損益分岐点（1,247万）以上に引き上げることが急務。</div>
+    </div>
+  </div>
+
+</div>
+</div>
+
+<div class="footer">
+  データ出典：令和8年1・2・3月試算表（エプソン会計ソフト）・第35期決算書（令和7年12月期）<br>
+  月次粗利は年間粗利率25.1%による推計値。販管費の月次は計上タイミングにより変動あり（Q1月平均195万が実態に近い）。<br>
+  作成：JGT CFOスタッフ（AI）｜次回更新：令和8年5月（4月試算表入手後）
+</div>
+
+<script>
+// ── パスワード保護 ──
+(function(){
+  const PW='JGT2026';
+  function checkPw(){
+    const v=document.getElementById('pw-input').value;
+    if(v===PW){
+      document.getElementById('pw-overlay').style.display='none';
+      sessionStorage.setItem('jgt_auth','1');
+    } else {
+      document.getElementById('pw-err').style.display='block';
+      document.getElementById('pw-input').value='';
+      document.getElementById('pw-input').focus();
+    }
+  }
+  window.checkPw=checkPw;
+  window.addEventListener('DOMContentLoaded',function(){
+    document.getElementById('pw-input').addEventListener('keydown',function(e){
+      if(e.key==='Enter')checkPw();
+    });
+    if(sessionStorage.getItem('jgt_auth')==='1'){
+      document.getElementById('pw-overlay').style.display='none';
+    }
+  });
+})();
+
+// ── ツールチップ ──
+const ttip=document.createElement('div');ttip.id='ttip';document.body.appendChild(ttip);
+function moveTip(e){const x=Math.min(e.clientX+14,window.innerWidth-310),y=Math.max(e.clientY-80,8);ttip.style.left=x+'px';ttip.style.top=y+'px';}
+document.querySelectorAll('.iico').forEach(el=>{
+  el.addEventListener('mouseenter',e=>{ttip.innerHTML=el.dataset.tip;ttip.style.display='block';moveTip(e);});
+  el.addEventListener('mousemove',moveTip);
+  el.addEventListener('mouseleave',()=>ttip.style.display='none');
+  el.addEventListener('click',e=>{
+    e.stopPropagation();
+    if(ttip.style.display==='block'){ttip.style.display='none';return;}
+    ttip.innerHTML=el.dataset.tip;ttip.style.display='block';
+    const r=el.getBoundingClientRect();
+    const tipW=Math.min(290,window.innerWidth-24);
+    ttip.style.left=Math.max(12,Math.min(r.left,window.innerWidth-tipW-12))+'px';
+    ttip.style.top=Math.min(r.bottom+8,window.innerHeight-160)+'px';
+  });
+});
+document.addEventListener('click',()=>ttip.style.display='none');
+// iOS Safari: clickイベントが非インタラクティブ要素ではバブルしないため touchend で補完
+document.addEventListener('touchend',e=>{if(!e.target.closest('.iico'))ttip.style.display='none';},{passive:true});
+
+// ── パネル切り替え ──
+function show(id,btn){
+  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('show'));
+  document.querySelectorAll('.nb').forEach(b=>b.classList.remove('on'));
+  document.getElementById(id).classList.add('show');
+  btn.classList.add('on');
+}
+
+const isMobile=window.innerWidth<640;
+const C={nv:'#1e3a5f',rd:'#ba2b1e',gn:'#1a6235',or:'#b86200',gy:'#888',
+         lnv:'rgba(30,58,95,.15)',lrd:'rgba(186,43,30,.15)',lgn:'rgba(26,98,53,.15)',
+         pv:'rgba(107,175,212,.55)'};
+
+// ── Q1 売上グラフ ──
+const M=['1月','2月','3月','4月','5月','6月','7月','8月','9月','10月','11月','12月'];
+new Chart(document.getElementById('q1_sales'),{type:'bar',data:{labels:M,datasets:[
+  {label:'前期実績',data:[475,4399,631,766,778,478,247,347,497,783,230,1796],backgroundColor:C.pv,order:3},
+  {label:'今期実績',data:[361,811,961,null,null,null,null,null,null,null,null,null],backgroundColor:C.nv,order:2},
+  {label:'月次目標',data:[null,null,null,750,850,950,1000,1000,1000,1100,1100,1100],type:'line',borderColor:C.or,borderWidth:2,borderDash:[7,4],pointRadius:4,fill:false,order:1,tension:.3,spanGaps:false},
+  {label:'損益分岐',data:Array(12).fill(1247),type:'line',borderColor:C.rd,borderWidth:1.5,borderDash:[3,3],pointRadius:0,fill:false,order:0}
+]},options:{responsive:true,aspectRatio:isMobile?1.8:4.5,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>`${c.dataset.label}：${c.parsed.y!=null?c.parsed.y.toLocaleString()+'万円':'—'}`}}},scales:{y:{beginAtZero:true,ticks:{callback:v=>v>=1000?(v/1000).toFixed(1)+'千万':v+'万'},grid:{color:'rgba(0,0,0,.04)'}},x:{grid:{display:false}}}}});
+
+// ── Q1 販管費ドーナツ ──
+new Chart(document.getElementById('q1_sga'),{type:'doughnut',data:{labels:['人件費・法定福利','賃借料','支払手数料','接待交際費','旅費交通費','保険料','その他'],datasets:[{data:[356,53,53,38,15,10,59],backgroundColor:['#1e3a5f','#2d5a8a','#b86200','#ba2b1e','#d94f42','#3d7abf','#888'],borderWidth:2,borderColor:'#fff'}]},options:{responsive:true,plugins:{legend:{position:'right',labels:{font:{size:10},padding:6,boxWidth:12}},tooltip:{callbacks:{label:c=>`${c.label}：${c.parsed.toLocaleString()}万（${Math.round(c.parsed/584*100)}%）`}}}}});
+
+// ── Q1 顧客別ドーナツ ──
+new Chart(document.getElementById('q1_cust'),{type:'doughnut',data:{
+  labels:['パワーアップジャパン','ユージュアル','清水','丸重運送店','マルイモール江戸川','タイホー','その他（小口）','フジプレコン'],
+  datasets:[{data:[1708,119,55,55,40,39,117,0.1],
+    backgroundColor:['#1e3a5f','#2d5a8a','#3d7abf','#4a90d9','#6b93c4','#8ab0d4','#b0c9e8','#ffeded'],
+    borderColor:['#fff','#fff','#fff','#fff','#fff','#fff','#fff','#ba2b1e'],
+    borderWidth:[2,2,2,2,2,2,2,2]}]},
+options:{responsive:true,plugins:{legend:{position:'bottom',labels:{font:{size:10},padding:5,boxWidth:10}},
+  tooltip:{callbacks:{label:c=>`${c.label}：${Math.round(c.parsed)}万円（${(c.parsed/2132*100).toFixed(1)}%）`}}}}});
+
+// ── Q1 鳥澤バンク 個人貸付残高 ──
+new Chart(document.getElementById('q1_loan'),{type:'line',data:{labels:['12月末','1月末','2月末','3月末'],datasets:[{data:[1600,1700,2100,2100],borderColor:C.rd,backgroundColor:'rgba(186,43,30,.08)',borderWidth:2.5,pointBackgroundColor:['#1e3a5f',C.or,C.rd,C.rd],pointRadius:[6,5,8,8],fill:true,tension:.3}]},options:{responsive:true,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>`${c.parsed.y.toLocaleString()}万円`}}},scales:{y:{min:1400,ticks:{callback:v=>v.toLocaleString()+'万'},grid:{color:'rgba(0,0,0,.04)'}},x:{grid:{display:false}}}}});
+
+// ── Q1 接待・旅費 ──
+new Chart(document.getElementById('q1_entertain'),{type:'bar',data:{labels:['接待：取引先','接待：若鯱会','接待：ゴルフ','旅費：通勤費','旅費：出張','旅費：電車等'],datasets:[{data:[30.7,6.9,0,9.1,6.1,4.4],backgroundColor:['#1e3a5f','#ba2b1e','#1a6235','#6b93c4','#2d5a8a','#3d7abf'],borderRadius:4}]},options:{responsive:true,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>`${c.parsed.y}万円（Q1累計）`}}},scales:{y:{beginAtZero:true,ticks:{callback:v=>v+'万'},grid:{color:'rgba(0,0,0,.04)'}},x:{grid:{display:false},ticks:{font:{size:10}}}}}});
+
+// ── 月別 今月vs前年 棒グラフ ──
+function monthBar(id,curr,prev,label){
+  new Chart(document.getElementById(id),{type:'bar',data:{labels:[`今期${label}（実績）`,`前年${label}（参考）`,'損益分岐点（1,247万）','今期費用ベース（777万）'],datasets:[{data:[curr,prev,1247,777],backgroundColor:[curr>prev?C.gn:C.nv,C.pv,'rgba(186,43,30,.25)','rgba(26,98,53,.2)'],borderColor:[curr>prev?C.gn:C.nv,'rgba(107,175,212,.8)',C.rd,C.gn],borderWidth:2,borderRadius:6}]},options:{indexAxis:'y',responsive:true,aspectRatio:isMobile?2.2:7,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>`${c.parsed.x.toLocaleString()}万円`}}},scales:{x:{beginAtZero:true,ticks:{callback:v=>v>=1000?(v/1000).toFixed(1)+'千万':v+'万'},grid:{color:'rgba(0,0,0,.04)'}},y:{grid:{display:false}}}}});
+}
+monthBar('m1_bar',361,475,'1月');
+monthBar('m2_bar',811,4399,'2月');
+monthBar('m3_bar',961,631,'3月');
+
+// ── 月別 販管費内訳 水平棒グラフ ──
+function sgaBar(id,data,q1avg){
+  const labels=['人件費','賃借料','接待交際費','旅費交通費','支払手数料','その他'];
+  new Chart(document.getElementById(id),{type:'bar',data:{labels,datasets:[
+    {label:'今月',data:data,backgroundColor:C.nv,borderRadius:3},
+    {label:'Q1月平均',data:q1avg,backgroundColor:'rgba(107,175,212,.5)',borderRadius:3}
+  ]},options:{indexAxis:'y',responsive:true,plugins:{legend:{position:'top',labels:{font:{size:10},boxWidth:10}},tooltip:{callbacks:{label:c=>`${c.dataset.label}：${c.parsed.x}万円`}}},scales:{x:{beginAtZero:true,ticks:{callback:v=>v+'万'},grid:{color:'rgba(0,0,0,.04)'}},y:{grid:{display:false},ticks:{font:{size:10}}}}}});
+}
+const q1avg=[119,18,13,5,18,22];
+sgaBar('m1_sga',[144,26,24,8,4,26],q1avg);
+sgaBar('m2_sga',[139,14,14,7,48,37],q1avg);
+sgaBar('m3_sga',[74,14,0,1,1,2],q1avg);
+
+// ── 月別 接待・旅費棒グラフ ──
+function entertainBar(id,ent,tr){
+  new Chart(document.getElementById(id),{type:'bar',data:{labels:['取引先接待','若鯱会費用','ゴルフ','旅費合計'],datasets:[{label:'金額（万円）',data:[ent[0],ent[1],ent[2],tr],backgroundColor:['#1e3a5f','#ba2b1e','#1a6235','#2d5a8a'],borderRadius:4}]},options:{responsive:true,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>`${c.parsed.y}万円`}}},scales:{y:{beginAtZero:true,ticks:{callback:v=>v+'万'},grid:{color:'rgba(0,0,0,.04)'}},x:{grid:{display:false}}}}});
+}
+entertainBar('m1_entertain',[20.2,3.9,0],8.1);
+entertainBar('m2_entertain',[10.5,3.0,0],6.8);
+entertainBar('m3_entertain',[0,0,0],0.5);
+
+// ── 前期実績 月次売上 ──
+new Chart(document.getElementById('yr_sales'),{type:'bar',data:{labels:M,datasets:[
+  {label:'前期実績（令和7年）',data:[475,4399,631,766,778,478,247,347,497,783,230,1796],backgroundColor:C.nv,order:1},
+  {label:'損益分岐点（1,247万）',data:Array(12).fill(1247),type:'line',borderColor:C.rd,borderWidth:1.5,borderDash:[3,3],pointRadius:0,fill:false,order:0},
+  {label:'12ヶ月平均（952万）',data:Array(12).fill(952),type:'line',borderColor:C.gn,borderWidth:1.5,pointRadius:0,fill:false,order:0},
+  {label:'2月除き平均（639万）',data:Array(12).fill(639),type:'line',borderColor:C.or,borderWidth:1.5,borderDash:[6,4],pointRadius:0,fill:false,order:0}
+]},options:{responsive:true,aspectRatio:isMobile?1.8:4.5,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>`${c.dataset.label}：${c.parsed.y!=null?c.parsed.y.toLocaleString()+'万円':'—'}`}}},scales:{y:{beginAtZero:true,ticks:{callback:v=>v>=1000?(v/1000).toFixed(1)+'千万':v+'万'},grid:{color:'rgba(0,0,0,.04)'}},x:{grid:{display:false}}}}});
+
+// ── 前期実績 販管費ドーナツ ──
+new Chart(document.getElementById('yr_sga'),{type:'doughnut',data:{labels:['給料・賞与','法定福利費','賃借料（家賃）','接待交際費','旅費交通費','支払保険料','運賃','支払手数料','広告宣伝費','その他'],datasets:[{data:[1953,277,239,195,157,132,131,127,94,449],backgroundColor:['#1e3a5f','#2d5a8a','#3d7abf','#b86200','#ba2b1e','#d94f42','#4a90d9','#6b93c4','#8ab0d4','#888'],borderWidth:2,borderColor:'#fff'}]},options:{responsive:true,plugins:{legend:{position:'right',labels:{font:{size:10},padding:5,boxWidth:11}},tooltip:{callbacks:{label:c=>`${c.label}：${c.parsed.toLocaleString()}万（${Math.round(c.parsed/3754*100)}%）`}}}}});
+
+// ── 前期実績 四半期別比較 ──
+new Chart(document.getElementById('yr_quarter'),{type:'bar',data:{labels:['Q1（1〜3月）','Q2（4〜6月）','Q3（7〜9月）','Q4（10〜12月）'],datasets:[
+  {label:'前期（令和7年）',data:[5505,2022,1091,2809],backgroundColor:C.pv,borderRadius:4},
+  {label:'今期（令和8年）確定',data:[2132,null,null,null],backgroundColor:C.nv,borderRadius:4}
+]},options:{responsive:true,plugins:{legend:{position:'top',labels:{font:{size:11},boxWidth:12}},tooltip:{callbacks:{label:c=>`${c.dataset.label}：${c.parsed.y!=null?c.parsed.y.toLocaleString()+'万円':'未確定'}`}}},scales:{y:{beginAtZero:true,ticks:{callback:v=>v>=1000?(v/1000).toFixed(1)+'千万':v+'万'},grid:{color:'rgba(0,0,0,.04)'}},x:{grid:{display:false}}}}});
+</script>
+</body>
+</html>
