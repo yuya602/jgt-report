@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>JGT 経営ダッシュボード｜令和8年 第一四半期</title>
+<title>JGT 経営ダッシュボード｜令和8年 1〜11月</title>
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0;}
@@ -129,7 +129,7 @@ tr:nth-child(even) td{background:#fafafa;}
   <div id="pw-box">
     <div id="pw-logo">JGT</div>
     <div id="pw-co">株式会社ジャパン・ゼネラル貿易</div>
-    <div id="pw-ttl">経営ダッシュボード｜令和8年 第一四半期</div>
+    <div id="pw-ttl">経営ダッシュボード｜令和8年 1〜11月</div>
     <div id="pw-label">パスワードを入力してください</div>
     <input type="password" id="pw-input" placeholder="••••••••" autocomplete="current-password">
     <button id="pw-btn" onclick="checkPw()">開く</button>
@@ -141,21 +141,93 @@ tr:nth-child(even) td{background:#fafafa;}
 <div class="hdr">
   <div>
     <h1>JGT 経営ダッシュボード</h1>
-    <div style="font-size:11px;color:#aac4e8;margin-top:3px;">株式会社ジャパン・ゼネラル貿易　令和8年 第一四半期（1〜3月）確定値</div>
+    <div style="font-size:11px;color:#aac4e8;margin-top:3px;">株式会社ジャパン・ゼネラル貿易　令和8年 1〜11月の推移（11月は締め前）</div>
   </div>
-  <div class="hdr-r">出典：令和8年 1・2・3月 試算表（エプソン）＋ 第35期決算書<br>次回更新：令和8年5月（4月試算表入手後）</div>
+  <div class="hdr-r">出典：令和8年1〜11月 残高推移表 ＋ 1〜3月試算表 ＋ 第35期決算書<br>更新：令和8年12月2日｜次回：12月確定・決算後</div>
 </div>
 
 <div class="nav">
-  <button class="nb on" onclick="show('q1',this)">Q1 合計（1〜3月）</button>
+  <button class="nb on" onclick="show('ytd',this)">1〜11月 推移</button>
+  <button class="nb" onclick="show('q1',this)">Q1 合計（1〜3月）</button>
   <button class="nb" onclick="show('m1',this)">1月 単月</button>
   <button class="nb" onclick="show('m2',this)">2月 単月</button>
   <button class="nb" onclick="show('m3',this)">3月 単月</button>
   <button class="nb" onclick="show('yr',this)">前期実績（令和7年）</button>
 </div>
 
+<!-- ══════════════════════ 1〜11月 推移パネル（2026-12-02追加） ══════════════════════ -->
+<div id="ytd" class="panel show">
+<div class="wrap">
+
+  <div class="ev ev-b mb14"><div class="ev-ttl">この画面の見方（3つの注意）</div>
+  ① <b>11月はまだ締め前</b>：給料などがほぼ入っていないため、11月単月の数字は確定ではありません。<br>
+  ② <b>在庫は年末にまとめて調整</b>：仕入れは月ごとに全額費用になり、残った在庫は12月の決算で戻します。そのため途中の粗利・赤字は実際より悪く見えやすいです（前期も11月までは▲1,373万→年間では▲61万でした）。<br>
+  ③ <b>1〜3月の売上が修正されています</b>：Q1は前回 2,132万 → 今回 2,002万（主に1月が 361万→174万）。</div>
+
+  <div class="kpi4">
+    <div class="kpi nv"><div class="kl">売上 累計（1〜11月）<span class="iico" data-tip="今年1〜11月の売上合計（税抜き・値引き後）。前年の同じ時期は9,629万円で、その63%です。前年2月のフジプレコン大型案件（約4,400万）を除くと、前年同期は約5,230万円なので、それよりは上回っています。">i</span></div><div class="kv">6,038万円</div><div class="ks">前年同期 9,629万 → 63%｜月平均 549万</div></div>
+    <div class="kpi rd"><div class="kl">最終損益 累計（1〜11月）<span class="iico" data-tip="1〜11月の利益の合計です。前年の同じ時期（▲1,373万）とほぼ同じ水準。前年は12月に売上1,796万と在庫の戻しで大きく回復し、年間▲61万で着地しました。今年も12月の売上と在庫の数え直しで着地が決まります。">i</span></div><div class="kv">▲1,253万円</div><div class="ks">前年同期 ▲1,373万（前年は年間▲61万で着地）</div></div>
+    <div class="kpi or"><div class="kl">現金・預金（11月末）<span class="iico" data-tip="手元の現金と銀行預金（定期を含む）の合計。期首（12月末）の1,730万円から710万円増えていますが、借入金も542万円増えているため、借りたお金で厚みが出ている部分があります。">i</span></div><div class="kv">2,440万円</div><div class="ks">期首 1,730万 → ＋710万</div></div>
+    <div class="kpi or"><div class="kl">借入金（11月末）<span class="iico" data-tip="銀行からの借入と、鳥澤バンク（哲也・智子の個人預金からの立替）の合計です。この表では内訳が分かれていません。内訳は補助科目つきの試算表で確認できます。">i</span></div><div class="kv">4,023万円</div><div class="ks">期首 3,481万 → ＋542万（銀行＋鳥澤バンク）</div></div>
+  </div>
+
+  <div class="card mb14">
+    <div class="ct">月次売上｜前期（令和7年）vs 今期（令和8年）</div>
+    <div class="cs">10月は997万で今期2番目の山。前期2月の4,399万はフジプレコン向けスポット案件（グラフは1,200万で頭打ち表示）。11月は締め前。</div>
+    <canvas id="ytd_sales"></canvas>
+  </div>
+
+  <div class="g2">
+    <div class="card">
+      <div class="sec-hd">最終損益の「積み上げ」推移（1月からの合計）<span class="iico" data-tip="1月からの利益を足していったグラフです。線が上がる月は黒字、下がる月は赤字。今期と前期を重ねると、同じ時期にどれだけ差があるかがわかります。">i</span></div>
+      <canvas id="ytd_cum"></canvas>
+      <div class="note">※12月（決算）で在庫を数え直すと、ここから大きく動くことがあります</div>
+    </div>
+    <div class="card">
+      <div class="sec-hd">現金・預金と借入金の推移（月末残高）<span class="iico" data-tip="会社の「手元のお金」と「借りているお金」の月末残高です。5〜6月に借入を約1,270万返し、8月・10月にまた増やしています。輸入の支払い（TT送金）のタイミングと連動しています。">i</span></div>
+      <canvas id="ytd_bs"></canvas>
+      <div class="note">※12月末は第35期決算書の数字。借入金は銀行と鳥澤バンクの合計</div>
+    </div>
+  </div>
+
+  <div class="card mb14">
+    <div class="sec-hd">月別の損益（万円）<span class="iico" data-tip="売上総利益＝売上−仕入。販管費＝人件費・家賃・接待費などの経費。最終損益＝本業以外の収入・支払利息も含めた最後の利益。▲は赤字です。">i</span></div>
+    <table>
+      <tr><th style="text-align:left;">項目</th><th>1月</th><th>2月</th><th>3月</th><th>4月</th><th>5月</th><th>6月</th><th>7月</th><th>8月</th><th>9月</th><th>10月</th><th>11月※</th><th>累計</th></tr>
+      <tr><td class="lb">売上</td><td class="r">174</td><td class="r">830</td><td class="r">998</td><td class="r">671</td><td class="r">573</td><td class="r">270</td><td class="r">451</td><td class="r">313</td><td class="r">368</td><td class="r">997</td><td class="r">394</td><td class="r"><b>6,038</b></td></tr>
+      <tr><td class="lb">前期の売上</td><td class="r">475</td><td class="r">4,399</td><td class="r">631</td><td class="r">766</td><td class="r">778</td><td class="r">478</td><td class="r">247</td><td class="r">347</td><td class="r">497</td><td class="r">783</td><td class="r">229</td><td class="r">9,629</td></tr>
+      <tr><td class="lb">仕入</td><td class="r">582</td><td class="r">1,034</td><td class="r">163</td><td class="r">36</td><td class="r">464</td><td class="r">95</td><td class="r">138</td><td class="r">597</td><td class="r">908</td><td class="r">206</td><td class="r">546</td><td class="r">4,770</td></tr>
+      <tr><td class="lb">売上総利益</td><td class="r td-r">▲409</td><td class="r td-r">▲205</td><td class="r">836</td><td class="r">635</td><td class="r">109</td><td class="r">175</td><td class="r">313</td><td class="r td-r">▲285</td><td class="r td-r">▲540</td><td class="r">791</td><td class="r td-r">▲151</td><td class="r"><b>1,269</b></td></tr>
+      <tr><td class="lb">販管費</td><td class="r">244</td><td class="r">280</td><td class="r">259</td><td class="r">273</td><td class="r">243</td><td class="r">341</td><td class="r">248</td><td class="r">304</td><td class="r">263</td><td class="r">239</td><td class="r">16</td><td class="r">2,709</td></tr>
+      <tr class="tfoot"><td>最終損益</td><td class="r">▲654</td><td class="r">▲484</td><td class="r">600</td><td class="r">395</td><td class="r">▲95</td><td class="r">▲138</td><td class="r">63</td><td class="r">▲573</td><td class="r">▲803</td><td class="r">606</td><td class="r">▲168</td><td class="r">▲1,253</td></tr>
+    </table>
+    <div class="note">※11月は締め前（給料など未計上）。販管費は1〜10月で月平均269万（前期同期 281万）。</div>
+  </div>
+
+  <div class="g3">
+    <div class="card">
+      <div class="sec-hd">よかったこと</div>
+      <div class="ev ev-g"><div class="ev-ttl">経費が前年より少し少ない</div>販管費は月平均269万（前期281万）。前期決算の313万（賞与込み）よりも低く抑えられている。</div>
+      <div class="ev ev-g"><div class="ev-ttl">3・4・10月は月400〜600万の黒字</div>売上が1,000万近い月は、しっかり黒字になる形ができている。</div>
+    </div>
+    <div class="card">
+      <div class="sec-hd">気をつけたいこと</div>
+      <div class="ev ev-o"><div class="ev-ttl">売上の波が大きい</div>270万〜998万と月ごとの差が大きく、少ない月はそのまま赤字に。月の売上をならすことが課題。</div>
+      <div class="ev ev-o"><div class="ev-ttl">純資産が薄くなっている</div>期首1,563万 → 11月末311万（途中経過）。12月の売上と在庫の数え直しでどこまで戻るかが大事。</div>
+    </div>
+    <div class="card">
+      <div class="sec-hd">12月（決算）で見ること</div>
+      <div class="ev ev-b"><div class="ev-ttl">① 12月の売上</div>前期は12月だけで1,796万。今年も山が来るか。</div>
+      <div class="ev ev-b"><div class="ev-ttl">② 年末の在庫</div>今年の仕入4,770万のうち、売れ残りの在庫がいくら残るかで利益が大きく変わる。</div>
+      <div class="ev ev-b"><div class="ev-ttl">③ 借入の内訳</div>銀行と鳥澤バンクの内訳は補助科目つき試算表で確認。</div>
+    </div>
+  </div>
+
+</div>
+</div>
+
 <!-- ══════════════════════ Q1 パネル ══════════════════════ -->
-<div id="q1" class="panel show">
+<div id="q1" class="panel">
 <div class="wrap">
 
   <div class="kpi4">
@@ -677,9 +749,9 @@ tr:nth-child(even) td{background:#fafafa;}
 </div>
 
 <div class="footer">
-  データ出典：令和8年1・2・3月試算表（エプソン会計ソフト）・第35期決算書（令和7年12月期）<br>
+  データ出典：令和8年1〜11月残高推移表・1・2・3月試算表（エプソン会計ソフト）・第35期決算書（令和7年12月期）<br>
   月次粗利は年間粗利率25.1%による推計値。販管費の月次は計上タイミングにより変動あり（Q1月平均195万が実態に近い）。<br>
-  作成：JGT CFOスタッフ（AI）｜次回更新：令和8年5月（4月試算表入手後）
+  作成：JGT CFOスタッフ（AI）｜最終更新：令和8年12月2日｜次回更新：12月確定・決算後
 </div>
 
 <script>
@@ -813,8 +885,25 @@ new Chart(document.getElementById('yr_sga'),{type:'doughnut',data:{labels:['給�
 // ── 前期実績 四半期別比較 ──
 new Chart(document.getElementById('yr_quarter'),{type:'bar',data:{labels:['Q1（1〜3月）','Q2（4〜6月）','Q3（7〜9月）','Q4（10〜12月）'],datasets:[
   {label:'前期（令和7年）',data:[5505,2022,1091,2809],backgroundColor:C.pv,borderRadius:4},
-  {label:'今期（令和8年）確定',data:[2132,null,null,null],backgroundColor:C.nv,borderRadius:4}
+  {label:'今期（令和8年）11月まで',data:[2002,1514,1131,1391],backgroundColor:C.nv,borderRadius:4}
 ]},options:{responsive:true,plugins:{legend:{position:'top',labels:{font:{size:11},boxWidth:12}},tooltip:{callbacks:{label:c=>`${c.dataset.label}：${c.parsed.y!=null?c.parsed.y.toLocaleString()+'万円':'未確定'}`}}},scales:{y:{beginAtZero:true,ticks:{callback:v=>v>=1000?(v/1000).toFixed(1)+'千万':v+'万'},grid:{color:'rgba(0,0,0,.04)'}},x:{grid:{display:false}}}}});
+
+// ── 1〜11月 推移（2026-12-02追加） ──
+(function(){
+const M11=['1月','2月','3月','4月','5月','6月','7月','8月','9月','10月','11月※'];
+new Chart(document.getElementById('ytd_sales'),{type:'bar',data:{labels:M11,datasets:[
+  {label:'前期実績',data:[475,4399,631,766,778,478,247,347,497,783,229],backgroundColor:C.pv},
+  {label:'今期実績',data:[174,830,998,671,573,270,451,313,368,997,394],backgroundColor:C.nv}
+]},options:{responsive:true,aspectRatio:isMobile?1.6:4.2,plugins:{legend:{position:'top',labels:{font:{size:11},boxWidth:12}},tooltip:{callbacks:{label:c=>`${c.dataset.label}：${c.raw.toLocaleString()}万円`}}},scales:{y:{beginAtZero:true,max:1200,ticks:{callback:v=>v.toLocaleString()+'万'},grid:{color:'rgba(0,0,0,.04)'}},x:{grid:{display:false}}}}});
+new Chart(document.getElementById('ytd_cum'),{type:'line',data:{labels:M11,datasets:[
+  {label:'今期（令和8年）',data:[-654,-1138,-538,-144,-239,-377,-314,-887,-1690,-1084,-1253],borderColor:C.nv,backgroundColor:C.nv,borderWidth:2.5,pointRadius:4,tension:.25},
+  {label:'前期（令和7年）',data:[-3956,-88,25,126,475,45,-126,-28,-691,-203,-1373],borderColor:'rgba(107,175,212,1)',backgroundColor:'rgba(107,175,212,1)',borderWidth:2,borderDash:[6,4],pointRadius:3,tension:.25}
+]},options:{responsive:true,aspectRatio:isMobile?1.3:1.8,plugins:{legend:{position:'top',labels:{font:{size:11},boxWidth:12}},tooltip:{callbacks:{label:c=>`${c.dataset.label}：${c.parsed.y<0?'▲'+Math.abs(c.parsed.y).toLocaleString():c.parsed.y.toLocaleString()}万円`}}},scales:{y:{ticks:{callback:v=>(v<0?'▲'+Math.abs(v).toLocaleString():v.toLocaleString())+'万'},grid:{color:c=>c.tick.value===0?'rgba(0,0,0,.35)':'rgba(0,0,0,.04)'}},x:{grid:{display:false}}}}});
+new Chart(document.getElementById('ytd_bs'),{type:'line',data:{labels:['12月末','1月','2月','3月','4月','5月','6月','7月','8月','9月','10月','11月'],datasets:[
+  {label:'現金・預金',data:[1730,1944,1726,2160,2971,2323,1863,1633,2558,1750,2343,2440],borderColor:C.gn,backgroundColor:C.gn,borderWidth:2.5,pointRadius:4,tension:.25},
+  {label:'借入金（銀行＋鳥澤バンク）',data:[3481,3657,4057,4030,4026,3282,2758,2785,3471,3447,4023,4023],borderColor:C.or,backgroundColor:C.or,borderWidth:2.5,pointRadius:4,tension:.25}
+]},options:{responsive:true,aspectRatio:isMobile?1.3:1.8,plugins:{legend:{position:'top',labels:{font:{size:11},boxWidth:12}},tooltip:{callbacks:{label:c=>`${c.dataset.label}：${c.parsed.y.toLocaleString()}万円`}}},scales:{y:{beginAtZero:true,ticks:{callback:v=>v.toLocaleString()+'万'},grid:{color:'rgba(0,0,0,.04)'}},x:{grid:{display:false}}}}});
+})();
 </script>
 </body>
 </html>
