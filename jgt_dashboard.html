@@ -34,7 +34,7 @@ body{font-family:'Hiragino Kaku Gothic ProN','Meiryo',sans-serif;background:#edf
 .hdr-r{text-align:right;font-size:11px;color:#aac4e8;line-height:1.7;}
 
 .nav{background:#12243e;display:flex;}
-.nb{flex:1;padding:12px 4px;text-align:center;font-size:13px;font-weight:700;color:#7aa0cc;cursor:pointer;border:none;background:none;border-bottom:3px solid transparent;transition:.15s;}
+.nb{flex:1;padding:12px 2px;white-space:nowrap;text-align:center;font-size:13px;font-weight:700;color:#7aa0cc;cursor:pointer;border:none;background:none;border-bottom:3px solid transparent;transition:.15s;}
 .nb.on{color:#fff;border-bottom:3px solid #4a90d9;background:rgba(255,255,255,.07);}
 
 .panel{display:none;} .panel.show{display:block;}
@@ -147,11 +147,19 @@ tr:nth-child(even) td{background:#fafafa;}
 </div>
 
 <div class="nav">
-  <button class="nb on" onclick="show('ytd',this)">1〜11月 推移</button>
+  <button class="nb on" onclick="show('ytd',this)">1〜11月 合計</button>
   <button class="nb" onclick="show('q1',this)">Q1 合計（1〜3月）</button>
   <button class="nb" onclick="show('m1',this)">1月 単月</button>
   <button class="nb" onclick="show('m2',this)">2月 単月</button>
   <button class="nb" onclick="show('m3',this)">3月 単月</button>
+  <button class="nb" onclick="show('m4',this)">4月 単月</button>
+  <button class="nb" onclick="show('m5',this)">5月 単月</button>
+  <button class="nb" onclick="show('m6',this)">6月 単月</button>
+  <button class="nb" onclick="show('m7',this)">7月 単月</button>
+  <button class="nb" onclick="show('m8',this)">8月 単月</button>
+  <button class="nb" onclick="show('m9',this)">9月 単月</button>
+  <button class="nb" onclick="show('m10',this)">10月 単月</button>
+  <button class="nb" onclick="show('m11',this)">11月 単月</button>
   <button class="nb" onclick="show('yr',this)">前期実績（令和7年）</button>
 </div>
 
@@ -332,6 +340,7 @@ tr:nth-child(even) td{background:#fafafa;}
 <!-- 1月 -->
 <div id="m1" class="panel">
 <div class="wrap">
+  <div class="ev ev-o mb14"><div class="ev-ttl">数字の修正あり（2026-12-02）</div>11月までの残高推移表では、1月の売上は 361万 → <b>174万</b>、最終損益は <b>▲654万</b> に修正されています。この画面の他の数字は4月時点の試算表のままです。</div>
   <div class="kpi4">
     <div class="kpi nv"><div class="kl">1月 売上高<span class="iico" data-tip="1月1日〜1月31日に商品を売って得た売上の合計（税抜き）です。">i</span></div><div class="kv">361万円</div><div class="ks">前年1月：475万円</div></div>
     <div class="kpi or"><div class="kl">前年同月比<span class="iico" data-tip="去年の1月の売上（475万円）と比べて今年の1月の売上（361万円）が何%かを示します。100%なら去年と同じ水準、100%未満なら去年より売れていないことを意味します。">i</span></div><div class="kv">76%</div><div class="ks">▲114万円</div></div>
@@ -432,6 +441,7 @@ tr:nth-child(even) td{background:#fafafa;}
 <!-- 2月 -->
 <div id="m2" class="panel">
 <div class="wrap">
+  <div class="ev ev-o mb14"><div class="ev-ttl">数字の修正あり（2026-12-02）</div>11月までの残高推移表では、2月の売上は 811万 → <b>830万</b>、最終損益は <b>▲484万</b> に修正されています。この画面の他の数字は4月時点の試算表のままです。</div>
   <div class="kpi4">
     <div class="kpi nv"><div class="kl">2月 売上高<span class="iico" data-tip="2月1日〜2月28日に商品を売って得た売上の合計（税抜き）です。">i</span></div><div class="kv">811万円</div><div class="ks">前年2月：4,399万円</div></div>
     <div class="kpi rd"><div class="kl">前年同月比<span class="iico" data-tip="去年の2月の売上（4,399万円）と比べて18%しかありません。ただし前年2月はフジプレコン向けのミキサー納入（スポット案件）で約3,900万円あったためです。811万円自体はJGTの通常の実力値に近いです。">i</span></div><div class="kv">18%</div><div class="ks">前年はミキサー大型案件（3,900万超）</div></div>
@@ -526,6 +536,7 @@ tr:nth-child(even) td{background:#fafafa;}
 <!-- 3月 -->
 <div id="m3" class="panel">
 <div class="wrap">
+  <div class="ev ev-o mb14"><div class="ev-ttl">数字の修正あり（2026-12-02）</div>11月までの残高推移表では、3月の売上は 961万 → <b>998万</b>、最終損益は <b>600万</b> に修正されています。この画面の他の数字は4月時点の試算表のままです。</div>
   <div class="kpi4">
     <div class="kpi gn"><div class="kl">3月 売上高<span class="iico" data-tip="3月1日〜3月31日の売上合計（税抜き）。Q1（1〜3月）で最も売上が高い月です。">i</span></div><div class="kv">961万円</div><div class="ks">前年3月：631万円</div></div>
     <div class="kpi gn"><div class="kl">前年同月比<span class="iico" data-tip="前年3月（631万円）の約1.5倍の売上。Q1で唯一前年を上回りました。フジプレコンなしでこの数字が出たのは良い兆候です。">i</span></div><div class="kv">152%</div><div class="ks">Q1で唯一前年超え ✓</div></div>
@@ -618,6 +629,408 @@ tr:nth-child(even) td{background:#fafafa;}
       <div class="ev ev-g"><div class="ev-ttl">鳥澤バンク 増加ストップ ✓（2,100万で安定）</div>3月は売上好調で追加移動ゼロ。黒字月が続くほど返済が進み残高が縮小する。今後の黒字化・内部留保の積み上げが最優先課題。</div>
       <div class="ev ev-o"><div class="ev-ttl">3月末の純資産が1,536万円に低下</div>前年同期1,649万→今期1,536万（▲113万）。借入金（父含む）が純資産を大幅に上回る状態が続いている。</div>
     </div>
+  </div>
+</div>
+</div>
+
+<!-- ══════════════════════ 4月 単月（2026-12-02追加） ══════════════════════ -->
+<div id="m4" class="panel">
+<div class="wrap">
+  <div class="kpi4">
+    <div class="kpi nv"><div class="kl">4月 売上<span class="iico" data-tip="4月に売った金額（税抜き・値引き後）です。前年の4月と比べて、増えたか減ったかがわかります。">i</span></div><div class="kv">671万円</div><div class="ks">前年同月 766万 → 88%</div></div>
+    <div class="kpi gn"><div class="kl">売上総利益（粗利）<span class="iico" data-tip="売上から、その月に仕入れた金額を引いたものです。在庫は年末にまとめて調整するので、仕入が多い月はマイナスに見えることがあります。">i</span></div><div class="kv">635万円</div><div class="ks">仕入 36万｜前年同月 367万</div></div>
+    <div class="kpi or"><div class="kl">販管費<span class="iico" data-tip="人件費・家賃・接待費など、会社を動かすためにかかった経費の合計です。">i</span></div><div class="kv">273万円</div><div class="ks">前年同月 273万</div></div>
+    <div class="kpi gn"><div class="kl">最終損益<span class="iico" data-tip="粗利から販管費を引き、本業以外の収入や支払利息も足し引きした、その月の最後の利益です。">i</span></div><div class="kv">395万円</div><div class="ks">前年同月 101万｜1月からの合計 ▲144万</div></div>
+  </div>
+  <div class="g3">
+    <div class="card">
+      <div class="sec-hd">4月の損益（前年同月と比べて）<span class="iico" data-tip="今期と前年の同じ月を並べています。▲は赤字です。">i</span></div>
+      <table>
+        <tr><th style="text-align:left;">項目</th><th>今期4月</th><th>前年4月</th><th>差</th></tr>
+        <tr><td class="lb">売上</td><td class="r">671万</td><td class="r">766万</td><td class="r td-r">▲95万</td></tr>
+        <tr><td class="lb">仕入</td><td class="r">36万</td><td class="r">—</td><td class="r">—</td></tr>
+        <tr><td class="lb">売上総利益</td><td class="r ">635万</td><td class="r">367万</td><td class="r td-g">+268万</td></tr>
+        <tr><td class="lb">販管費</td><td class="r">273万</td><td class="r">273万</td><td class="r td-g">±0</td></tr>
+        <tr><td class="lb">営業損益</td><td class="r ">361万</td><td class="r">93万</td><td class="r">—</td></tr>
+        <tr><td class="lb">本業以外の収入</td><td class="r">35万</td><td class="r">—</td><td class="r">—</td></tr>
+        <tr><td class="lb">支払利息</td><td class="r">2万</td><td class="r">—</td><td class="r">—</td></tr>
+        <tr class="tfoot"><td>最終損益</td><td class="r">395万</td><td class="r">101万</td><td class="r">+294万</td></tr>
+      </table>
+    </div>
+    <div class="card">
+      <div class="sec-hd">販管費の内訳（合計273万円）<span class="iico" data-tip="4月にかかった経費を、多い順に並べています。">i</span></div>
+      <canvas id="m4_sga" height="200"></canvas>
+      <table style="margin-top:10px;"><tr><td class="lb">給料・賞与</td><td class="r">119.0万</td></tr><tr><td class="lb">広告宣伝・販促</td><td class="r">30.9万</td></tr><tr><td class="lb">賃借料</td><td class="r">26.2万</td></tr><tr><td class="lb">運賃</td><td class="r">20.4万</td></tr><tr><td class="lb">雑費</td><td class="r">16.3万</td></tr><tr><td class="lb">法定福利費</td><td class="r">13.6万</td></tr><tr><td class="lb">接待交際費</td><td class="r">12.8万</td></tr><tr><td class="lb">支払手数料</td><td class="r">10.0万</td></tr><tr><td class="lb">その他</td><td class="r">24.1万</td></tr></table>
+    </div>
+    <div class="card">
+      <div class="sec-hd">4月末 財務状況<span class="iico" data-tip="4月末時点の残高です。「売掛金」は売ったがまだ入金されていないお金。「借入金」は銀行と鳥澤バンクの合計（この表では内訳なし）。「純資産」は会社の元手と利益の積み上げです（在庫は年末に調整）。">i</span></div>
+      <table>
+        <tr><th style="text-align:left;">項目</th><th>4月末</th><th>前月末から</th></tr>
+        <tr><td class="lb">現金・預金</td><td class="r">2,971万</td><td class="r td-g">+811万</td></tr>
+        <tr><td class="lb">売掛金</td><td class="r">643万</td><td class="r">▲431万</td></tr>
+        <tr><td class="lb">借入金（銀行＋鳥澤バンク）</td><td class="r">4,026万</td><td class="r td-g">▲4万</td></tr>
+        <tr class="tfoot"><td>純資産</td><td class="r">1,419万</td><td class="r">+395万</td></tr>
+      </table>
+      <div class="note">※借入金の銀行・鳥澤バンク別の内訳は、補助科目つき試算表で確認</div>
+    </div>
+  </div>
+  <div class="card mb14">
+      <div class="sec-hd">4月のポイント</div>
+      <div class="ev ev-g"><div class="ev-ttl">売上671万・最終損益+395万の黒字</div>仕入が36万と少なく、売上の多くがそのまま粗利に。3月に続いて2か月連続の黒字。</div>
+      <div class="ev ev-b"><div class="ev-ttl">雑収入35万</div>本業以外の収入が入っている（内訳は補助科目で確認）。</div>
+      <div class="ev ev-b"><div class="ev-ttl">現金預金が2,971万に増加</div>売掛金の回収（▲431万）が進み、手元のお金が今期いちばん厚い月。</div>
+  </div>
+</div>
+</div>
+
+<!-- ══════════════════════ 5月 単月（2026-12-02追加） ══════════════════════ -->
+<div id="m5" class="panel">
+<div class="wrap">
+  <div class="kpi4">
+    <div class="kpi nv"><div class="kl">5月 売上<span class="iico" data-tip="5月に売った金額（税抜き・値引き後）です。前年の5月と比べて、増えたか減ったかがわかります。">i</span></div><div class="kv">573万円</div><div class="ks">前年同月 778万 → 74%</div></div>
+    <div class="kpi gn"><div class="kl">売上総利益（粗利）<span class="iico" data-tip="売上から、その月に仕入れた金額を引いたものです。在庫は年末にまとめて調整するので、仕入が多い月はマイナスに見えることがあります。">i</span></div><div class="kv">109万円</div><div class="ks">仕入 464万｜前年同月 584万</div></div>
+    <div class="kpi or"><div class="kl">販管費<span class="iico" data-tip="人件費・家賃・接待費など、会社を動かすためにかかった経費の合計です。">i</span></div><div class="kv">243万円</div><div class="ks">前年同月 244万</div></div>
+    <div class="kpi rd"><div class="kl">最終損益<span class="iico" data-tip="粗利から販管費を引き、本業以外の収入や支払利息も足し引きした、その月の最後の利益です。">i</span></div><div class="kv">▲95万円</div><div class="ks">前年同月 349万｜1月からの合計 ▲239万</div></div>
+  </div>
+  <div class="g3">
+    <div class="card">
+      <div class="sec-hd">5月の損益（前年同月と比べて）<span class="iico" data-tip="今期と前年の同じ月を並べています。▲は赤字です。">i</span></div>
+      <table>
+        <tr><th style="text-align:left;">項目</th><th>今期5月</th><th>前年5月</th><th>差</th></tr>
+        <tr><td class="lb">売上</td><td class="r">573万</td><td class="r">778万</td><td class="r td-r">▲205万</td></tr>
+        <tr><td class="lb">仕入</td><td class="r">464万</td><td class="r">—</td><td class="r">—</td></tr>
+        <tr><td class="lb">売上総利益</td><td class="r ">109万</td><td class="r">584万</td><td class="r td-r">▲475万</td></tr>
+        <tr><td class="lb">販管費</td><td class="r">243万</td><td class="r">244万</td><td class="r td-g">▲1万</td></tr>
+        <tr><td class="lb">営業損益</td><td class="r td-r">▲134万</td><td class="r">340万</td><td class="r">—</td></tr>
+        <tr><td class="lb">本業以外の収入</td><td class="r">40万</td><td class="r">—</td><td class="r">—</td></tr>
+        <tr><td class="lb">支払利息</td><td class="r">1万</td><td class="r">—</td><td class="r">—</td></tr>
+        <tr class="tfoot"><td>最終損益</td><td class="r">▲95万</td><td class="r">349万</td><td class="r">▲444万</td></tr>
+      </table>
+    </div>
+    <div class="card">
+      <div class="sec-hd">販管費の内訳（合計243万円）<span class="iico" data-tip="5月にかかった経費を、多い順に並べています。">i</span></div>
+      <canvas id="m5_sga" height="200"></canvas>
+      <table style="margin-top:10px;"><tr><td class="lb">給料・賞与</td><td class="r">119.0万</td></tr><tr><td class="lb">広告宣伝・販促</td><td class="r">36.1万</td></tr><tr><td class="lb">接待交際費</td><td class="r">18.4万</td></tr><tr><td class="lb">支払保険料</td><td class="r">18.3万</td></tr><tr><td class="lb">賃借料</td><td class="r">13.6万</td></tr><tr><td class="lb">運賃</td><td class="r">7.9万</td></tr><tr><td class="lb">旅費交通費</td><td class="r">7.3万</td></tr><tr><td class="lb">雑費</td><td class="r">4.8万</td></tr><tr><td class="lb">その他</td><td class="r">17.5万</td></tr></table>
+    </div>
+    <div class="card">
+      <div class="sec-hd">5月末 財務状況<span class="iico" data-tip="5月末時点の残高です。「売掛金」は売ったがまだ入金されていないお金。「借入金」は銀行と鳥澤バンクの合計（この表では内訳なし）。「純資産」は会社の元手と利益の積み上げです（在庫は年末に調整）。">i</span></div>
+      <table>
+        <tr><th style="text-align:left;">項目</th><th>5月末</th><th>前月末から</th></tr>
+        <tr><td class="lb">現金・預金</td><td class="r">2,323万</td><td class="r td-r">▲648万</td></tr>
+        <tr><td class="lb">売掛金</td><td class="r">493万</td><td class="r">▲150万</td></tr>
+        <tr><td class="lb">借入金（銀行＋鳥澤バンク）</td><td class="r">3,282万</td><td class="r td-g">▲744万</td></tr>
+        <tr class="tfoot"><td>純資産</td><td class="r">1,324万</td><td class="r">▲95万</td></tr>
+      </table>
+      <div class="note">※借入金の銀行・鳥澤バンク別の内訳は、補助科目つき試算表で確認</div>
+    </div>
+  </div>
+  <div class="card mb14">
+      <div class="sec-hd">5月のポイント</div>
+      <div class="ev ev-o"><div class="ev-ttl">借入金を744万返済</div>借入金 4,026万 → 3,282万。売上入金と預金を使って一気に返した月。</div>
+      <div class="ev ev-o"><div class="ev-ttl">仕入464万で粗利は109万</div>売上573万に対して仕入が多く、販管費243万をまかなえず小さな赤字（▲95万）。</div>
+      <div class="ev ev-b"><div class="ev-ttl">雑収入40万</div>本業以外の収入。4月に続いて計上。</div>
+  </div>
+</div>
+</div>
+
+<!-- ══════════════════════ 6月 単月（2026-12-02追加） ══════════════════════ -->
+<div id="m6" class="panel">
+<div class="wrap">
+  <div class="kpi4">
+    <div class="kpi nv"><div class="kl">6月 売上<span class="iico" data-tip="6月に売った金額（税抜き・値引き後）です。前年の6月と比べて、増えたか減ったかがわかります。">i</span></div><div class="kv">270万円</div><div class="ks">前年同月 478万 → 56%</div></div>
+    <div class="kpi gn"><div class="kl">売上総利益（粗利）<span class="iico" data-tip="売上から、その月に仕入れた金額を引いたものです。在庫は年末にまとめて調整するので、仕入が多い月はマイナスに見えることがあります。">i</span></div><div class="kv">175万円</div><div class="ks">仕入 95万｜前年同月 ▲95万</div></div>
+    <div class="kpi or"><div class="kl">販管費<span class="iico" data-tip="人件費・家賃・接待費など、会社を動かすためにかかった経費の合計です。">i</span></div><div class="kv">341万円</div><div class="ks">前年同月 344万</div></div>
+    <div class="kpi rd"><div class="kl">最終損益<span class="iico" data-tip="粗利から販管費を引き、本業以外の収入や支払利息も足し引きした、その月の最後の利益です。">i</span></div><div class="kv">▲138万円</div><div class="ks">前年同月 ▲430万｜1月からの合計 ▲377万</div></div>
+  </div>
+  <div class="g3">
+    <div class="card">
+      <div class="sec-hd">6月の損益（前年同月と比べて）<span class="iico" data-tip="今期と前年の同じ月を並べています。▲は赤字です。">i</span></div>
+      <table>
+        <tr><th style="text-align:left;">項目</th><th>今期6月</th><th>前年6月</th><th>差</th></tr>
+        <tr><td class="lb">売上</td><td class="r">270万</td><td class="r">478万</td><td class="r td-r">▲208万</td></tr>
+        <tr><td class="lb">仕入</td><td class="r">95万</td><td class="r">—</td><td class="r">—</td></tr>
+        <tr><td class="lb">売上総利益</td><td class="r ">175万</td><td class="r">▲95万</td><td class="r td-g">+269万</td></tr>
+        <tr><td class="lb">販管費</td><td class="r">341万</td><td class="r">344万</td><td class="r td-g">▲3万</td></tr>
+        <tr><td class="lb">営業損益</td><td class="r td-r">▲166万</td><td class="r">▲438万</td><td class="r">—</td></tr>
+        <tr><td class="lb">本業以外の収入</td><td class="r">31万</td><td class="r">—</td><td class="r">—</td></tr>
+        <tr><td class="lb">支払利息</td><td class="r">3万</td><td class="r">—</td><td class="r">—</td></tr>
+        <tr class="tfoot"><td>最終損益</td><td class="r">▲138万</td><td class="r">▲430万</td><td class="r">+292万</td></tr>
+      </table>
+    </div>
+    <div class="card">
+      <div class="sec-hd">販管費の内訳（合計341万円）<span class="iico" data-tip="6月にかかった経費を、多い順に並べています。">i</span></div>
+      <canvas id="m6_sga" height="200"></canvas>
+      <table style="margin-top:10px;"><tr><td class="lb">給料・賞与</td><td class="r">119.0万</td></tr><tr><td class="lb">賃借料</td><td class="r">41.1万</td></tr><tr><td class="lb">法定福利費</td><td class="r">40.8万</td></tr><tr><td class="lb">広告宣伝・販促</td><td class="r">40.6万</td></tr><tr><td class="lb">消耗品費</td><td class="r">28.1万</td></tr><tr><td class="lb">租税公課</td><td class="r">11.5万</td></tr><tr><td class="lb">接待交際費</td><td class="r">11.3万</td></tr><tr><td class="lb">旅費交通費</td><td class="r">11.1万</td></tr><tr><td class="lb">その他</td><td class="r">37.1万</td></tr></table>
+    </div>
+    <div class="card">
+      <div class="sec-hd">6月末 財務状況<span class="iico" data-tip="6月末時点の残高です。「売掛金」は売ったがまだ入金されていないお金。「借入金」は銀行と鳥澤バンクの合計（この表では内訳なし）。「純資産」は会社の元手と利益の積み上げです（在庫は年末に調整）。">i</span></div>
+      <table>
+        <tr><th style="text-align:left;">項目</th><th>6月末</th><th>前月末から</th></tr>
+        <tr><td class="lb">現金・預金</td><td class="r">1,863万</td><td class="r td-r">▲460万</td></tr>
+        <tr><td class="lb">売掛金</td><td class="r">394万</td><td class="r">▲99万</td></tr>
+        <tr><td class="lb">借入金（銀行＋鳥澤バンク）</td><td class="r">2,758万</td><td class="r td-g">▲524万</td></tr>
+        <tr class="tfoot"><td>純資産</td><td class="r">1,186万</td><td class="r">▲138万</td></tr>
+      </table>
+      <div class="note">※借入金の銀行・鳥澤バンク別の内訳は、補助科目つき試算表で確認</div>
+    </div>
+  </div>
+  <div class="card mb14">
+      <div class="sec-hd">6月のポイント</div>
+      <div class="ev ev-o"><div class="ev-ttl">売上270万で今期最少</div>前年同月478万の56%。粗利175万に対し販管費341万で赤字（▲138万）。</div>
+      <div class="ev ev-o"><div class="ev-ttl">販管費341万で今期最多</div>賃借料41万・消耗品28万・法定福利41万が重なった月。</div>
+      <div class="ev ev-b"><div class="ev-ttl">借入金をさらに524万返済</div>5〜6月の2か月で約1,270万を返済し、借入金は2,758万まで減少。</div>
+  </div>
+</div>
+</div>
+
+<!-- ══════════════════════ 7月 単月（2026-12-02追加） ══════════════════════ -->
+<div id="m7" class="panel">
+<div class="wrap">
+  <div class="kpi4">
+    <div class="kpi nv"><div class="kl">7月 売上<span class="iico" data-tip="7月に売った金額（税抜き・値引き後）です。前年の7月と比べて、増えたか減ったかがわかります。">i</span></div><div class="kv">451万円</div><div class="ks">前年同月 247万 → 183%</div></div>
+    <div class="kpi gn"><div class="kl">売上総利益（粗利）<span class="iico" data-tip="売上から、その月に仕入れた金額を引いたものです。在庫は年末にまとめて調整するので、仕入が多い月はマイナスに見えることがあります。">i</span></div><div class="kv">313万円</div><div class="ks">仕入 138万｜前年同月 149万</div></div>
+    <div class="kpi or"><div class="kl">販管費<span class="iico" data-tip="人件費・家賃・接待費など、会社を動かすためにかかった経費の合計です。">i</span></div><div class="kv">248万円</div><div class="ks">前年同月 332万</div></div>
+    <div class="kpi gn"><div class="kl">最終損益<span class="iico" data-tip="粗利から販管費を引き、本業以外の収入や支払利息も足し引きした、その月の最後の利益です。">i</span></div><div class="kv">63万円</div><div class="ks">前年同月 ▲171万｜1月からの合計 ▲314万</div></div>
+  </div>
+  <div class="g3">
+    <div class="card">
+      <div class="sec-hd">7月の損益（前年同月と比べて）<span class="iico" data-tip="今期と前年の同じ月を並べています。▲は赤字です。">i</span></div>
+      <table>
+        <tr><th style="text-align:left;">項目</th><th>今期7月</th><th>前年7月</th><th>差</th></tr>
+        <tr><td class="lb">売上</td><td class="r">451万</td><td class="r">247万</td><td class="r td-g">+204万</td></tr>
+        <tr><td class="lb">仕入</td><td class="r">138万</td><td class="r">—</td><td class="r">—</td></tr>
+        <tr><td class="lb">売上総利益</td><td class="r ">313万</td><td class="r">149万</td><td class="r td-g">+164万</td></tr>
+        <tr><td class="lb">販管費</td><td class="r">248万</td><td class="r">332万</td><td class="r td-g">▲84万</td></tr>
+        <tr><td class="lb">営業損益</td><td class="r ">65万</td><td class="r">▲183万</td><td class="r">—</td></tr>
+        <tr><td class="lb">本業以外の収入</td><td class="r">0万</td><td class="r">—</td><td class="r">—</td></tr>
+        <tr><td class="lb">支払利息</td><td class="r">2万</td><td class="r">—</td><td class="r">—</td></tr>
+        <tr class="tfoot"><td>最終損益</td><td class="r">63万</td><td class="r">▲171万</td><td class="r">+234万</td></tr>
+      </table>
+    </div>
+    <div class="card">
+      <div class="sec-hd">販管費の内訳（合計248万円）<span class="iico" data-tip="7月にかかった経費を、多い順に並べています。">i</span></div>
+      <canvas id="m7_sga" height="200"></canvas>
+      <table style="margin-top:10px;"><tr><td class="lb">給料・賞与</td><td class="r">119.0万</td></tr><tr><td class="lb">広告宣伝・販促</td><td class="r">48.2万</td></tr><tr><td class="lb">旅費交通費</td><td class="r">18.6万</td></tr><tr><td class="lb">法定福利費</td><td class="r">12.8万</td></tr><tr><td class="lb">接待交際費</td><td class="r">11.2万</td></tr><tr><td class="lb">雑費</td><td class="r">8.5万</td></tr><tr><td class="lb">運賃</td><td class="r">5.9万</td></tr><tr><td class="lb">支払手数料</td><td class="r">4.5万</td></tr><tr><td class="lb">その他</td><td class="r">19.1万</td></tr></table>
+    </div>
+    <div class="card">
+      <div class="sec-hd">7月末 財務状況<span class="iico" data-tip="7月末時点の残高です。「売掛金」は売ったがまだ入金されていないお金。「借入金」は銀行と鳥澤バンクの合計（この表では内訳なし）。「純資産」は会社の元手と利益の積み上げです（在庫は年末に調整）。">i</span></div>
+      <table>
+        <tr><th style="text-align:left;">項目</th><th>7月末</th><th>前月末から</th></tr>
+        <tr><td class="lb">現金・預金</td><td class="r">1,633万</td><td class="r td-r">▲230万</td></tr>
+        <tr><td class="lb">売掛金</td><td class="r">470万</td><td class="r">+77万</td></tr>
+        <tr><td class="lb">借入金（銀行＋鳥澤バンク）</td><td class="r">2,785万</td><td class="r td-r">+26万</td></tr>
+        <tr class="tfoot"><td>純資産</td><td class="r">1,249万</td><td class="r">+63万</td></tr>
+      </table>
+      <div class="note">※借入金の銀行・鳥澤バンク別の内訳は、補助科目つき試算表で確認</div>
+    </div>
+  </div>
+  <div class="card mb14">
+      <div class="sec-hd">7月のポイント</div>
+      <div class="ev ev-g"><div class="ev-ttl">売上451万・前年同月の183%</div>前年7月247万を大きく上回る。最終損益+63万の小さな黒字。</div>
+      <div class="ev ev-b"><div class="ev-ttl">賃借料の計上なし</div>家賃が入っていない月（計上タイミングの可能性）。</div>
+      <div class="ev ev-b"><div class="ev-ttl">旅費交通費19万</div>出張が多めの月。</div>
+  </div>
+</div>
+</div>
+
+<!-- ══════════════════════ 8月 単月（2026-12-02追加） ══════════════════════ -->
+<div id="m8" class="panel">
+<div class="wrap">
+  <div class="kpi4">
+    <div class="kpi nv"><div class="kl">8月 売上<span class="iico" data-tip="8月に売った金額（税抜き・値引き後）です。前年の8月と比べて、増えたか減ったかがわかります。">i</span></div><div class="kv">313万円</div><div class="ks">前年同月 347万 → 90%</div></div>
+    <div class="kpi rd"><div class="kl">売上総利益（粗利）<span class="iico" data-tip="売上から、その月に仕入れた金額を引いたものです。在庫は年末にまとめて調整するので、仕入が多い月はマイナスに見えることがあります。">i</span></div><div class="kv">▲285万円</div><div class="ks">仕入 597万｜前年同月 299万</div></div>
+    <div class="kpi or"><div class="kl">販管費<span class="iico" data-tip="人件費・家賃・接待費など、会社を動かすためにかかった経費の合計です。">i</span></div><div class="kv">304万円</div><div class="ks">前年同月 203万</div></div>
+    <div class="kpi rd"><div class="kl">最終損益<span class="iico" data-tip="粗利から販管費を引き、本業以外の収入や支払利息も足し引きした、その月の最後の利益です。">i</span></div><div class="kv">▲573万円</div><div class="ks">前年同月 97万｜1月からの合計 ▲887万</div></div>
+  </div>
+  <div class="g3">
+    <div class="card">
+      <div class="sec-hd">8月の損益（前年同月と比べて）<span class="iico" data-tip="今期と前年の同じ月を並べています。▲は赤字です。">i</span></div>
+      <table>
+        <tr><th style="text-align:left;">項目</th><th>今期8月</th><th>前年8月</th><th>差</th></tr>
+        <tr><td class="lb">売上</td><td class="r">313万</td><td class="r">347万</td><td class="r td-r">▲35万</td></tr>
+        <tr><td class="lb">仕入</td><td class="r">597万</td><td class="r">—</td><td class="r">—</td></tr>
+        <tr><td class="lb">売上総利益</td><td class="r td-r">▲285万</td><td class="r">299万</td><td class="r td-r">▲583万</td></tr>
+        <tr><td class="lb">販管費</td><td class="r">304万</td><td class="r">203万</td><td class="r td-r">+101万</td></tr>
+        <tr><td class="lb">営業損益</td><td class="r td-r">▲589万</td><td class="r">95万</td><td class="r">—</td></tr>
+        <tr><td class="lb">本業以外の収入</td><td class="r">18万</td><td class="r">—</td><td class="r">—</td></tr>
+        <tr><td class="lb">支払利息</td><td class="r">2万</td><td class="r">—</td><td class="r">—</td></tr>
+        <tr class="tfoot"><td>最終損益</td><td class="r">▲573万</td><td class="r">97万</td><td class="r">▲670万</td></tr>
+      </table>
+    </div>
+    <div class="card">
+      <div class="sec-hd">販管費の内訳（合計304万円）<span class="iico" data-tip="8月にかかった経費を、多い順に並べています。">i</span></div>
+      <canvas id="m8_sga" height="200"></canvas>
+      <table style="margin-top:10px;"><tr><td class="lb">給料・賞与</td><td class="r">192.0万</td></tr><tr><td class="lb">広告宣伝・販促</td><td class="r">26.9万</td></tr><tr><td class="lb">支払保険料</td><td class="r">18.1万</td></tr><tr><td class="lb">接待交際費</td><td class="r">16.3万</td></tr><tr><td class="lb">法定福利費</td><td class="r">12.8万</td></tr><tr><td class="lb">旅費交通費</td><td class="r">12.6万</td></tr><tr><td class="lb">雑費</td><td class="r">5.1万</td></tr><tr><td class="lb">車両関連費</td><td class="r">4.5万</td></tr><tr><td class="lb">その他</td><td class="r">15.8万</td></tr></table>
+    </div>
+    <div class="card">
+      <div class="sec-hd">8月末 財務状況<span class="iico" data-tip="8月末時点の残高です。「売掛金」は売ったがまだ入金されていないお金。「借入金」は銀行と鳥澤バンクの合計（この表では内訳なし）。「純資産」は会社の元手と利益の積み上げです（在庫は年末に調整）。">i</span></div>
+      <table>
+        <tr><th style="text-align:left;">項目</th><th>8月末</th><th>前月末から</th></tr>
+        <tr><td class="lb">現金・預金</td><td class="r">2,558万</td><td class="r td-g">+925万</td></tr>
+        <tr><td class="lb">売掛金</td><td class="r">304万</td><td class="r">▲167万</td></tr>
+        <tr><td class="lb">借入金（銀行＋鳥澤バンク）</td><td class="r">3,471万</td><td class="r td-r">+686万</td></tr>
+        <tr class="tfoot"><td>純資産</td><td class="r">676万</td><td class="r">▲573万</td></tr>
+      </table>
+      <div class="note">※借入金の銀行・鳥澤バンク別の内訳は、補助科目つき試算表で確認</div>
+    </div>
+  </div>
+  <div class="card mb14">
+      <div class="sec-hd">8月のポイント</div>
+      <div class="ev ev-r"><div class="ev-ttl">仕入597万に対し売上313万</div>次の売上に向けた仕入が先に入り、粗利▲285万・最終損益▲573万。</div>
+      <div class="ev ev-o"><div class="ev-ttl">給料・賞与192万（賞与月）</div>いつもの119万に夏の賞与分が加わった。</div>
+      <div class="ev ev-b"><div class="ev-ttl">借入金を686万増やす</div>仕入の支払い（TT送金）に合わせた借入。現金預金は2,558万に。</div>
+  </div>
+</div>
+</div>
+
+<!-- ══════════════════════ 9月 単月（2026-12-02追加） ══════════════════════ -->
+<div id="m9" class="panel">
+<div class="wrap">
+  <div class="kpi4">
+    <div class="kpi nv"><div class="kl">9月 売上<span class="iico" data-tip="9月に売った金額（税抜き・値引き後）です。前年の9月と比べて、増えたか減ったかがわかります。">i</span></div><div class="kv">368万円</div><div class="ks">前年同月 497万 → 74%</div></div>
+    <div class="kpi rd"><div class="kl">売上総利益（粗利）<span class="iico" data-tip="売上から、その月に仕入れた金額を引いたものです。在庫は年末にまとめて調整するので、仕入が多い月はマイナスに見えることがあります。">i</span></div><div class="kv">▲540万円</div><div class="ks">仕入 908万｜前年同月 ▲344万</div></div>
+    <div class="kpi or"><div class="kl">販管費<span class="iico" data-tip="人件費・家賃・接待費など、会社を動かすためにかかった経費の合計です。">i</span></div><div class="kv">263万円</div><div class="ks">前年同月 323万</div></div>
+    <div class="kpi rd"><div class="kl">最終損益<span class="iico" data-tip="粗利から販管費を引き、本業以外の収入や支払利息も足し引きした、その月の最後の利益です。">i</span></div><div class="kv">▲803万円</div><div class="ks">前年同月 ▲662万｜1月からの合計 ▲1,690万</div></div>
+  </div>
+  <div class="g3">
+    <div class="card">
+      <div class="sec-hd">9月の損益（前年同月と比べて）<span class="iico" data-tip="今期と前年の同じ月を並べています。▲は赤字です。">i</span></div>
+      <table>
+        <tr><th style="text-align:left;">項目</th><th>今期9月</th><th>前年9月</th><th>差</th></tr>
+        <tr><td class="lb">売上</td><td class="r">368万</td><td class="r">497万</td><td class="r td-r">▲129万</td></tr>
+        <tr><td class="lb">仕入</td><td class="r">908万</td><td class="r">—</td><td class="r">—</td></tr>
+        <tr><td class="lb">売上総利益</td><td class="r td-r">▲540万</td><td class="r">▲344万</td><td class="r td-r">▲195万</td></tr>
+        <tr><td class="lb">販管費</td><td class="r">263万</td><td class="r">323万</td><td class="r td-g">▲60万</td></tr>
+        <tr><td class="lb">営業損益</td><td class="r td-r">▲803万</td><td class="r">▲667万</td><td class="r">—</td></tr>
+        <tr><td class="lb">本業以外の収入</td><td class="r">2万</td><td class="r">—</td><td class="r">—</td></tr>
+        <tr><td class="lb">支払利息</td><td class="r">2万</td><td class="r">—</td><td class="r">—</td></tr>
+        <tr class="tfoot"><td>最終損益</td><td class="r">▲803万</td><td class="r">▲662万</td><td class="r">▲140万</td></tr>
+      </table>
+    </div>
+    <div class="card">
+      <div class="sec-hd">販管費の内訳（合計263万円）<span class="iico" data-tip="9月にかかった経費を、多い順に並べています。">i</span></div>
+      <canvas id="m9_sga" height="200"></canvas>
+      <table style="margin-top:10px;"><tr><td class="lb">給料・賞与</td><td class="r">119.0万</td></tr><tr><td class="lb">広告宣伝・販促</td><td class="r">64.9万</td></tr><tr><td class="lb">法定福利費</td><td class="r">24.5万</td></tr><tr><td class="lb">賃借料</td><td class="r">12.6万</td></tr><tr><td class="lb">接待交際費</td><td class="r">9.0万</td></tr><tr><td class="lb">旅費交通費</td><td class="r">7.0万</td></tr><tr><td class="lb">運賃</td><td class="r">6.7万</td></tr><tr><td class="lb">支払保険料</td><td class="r">4.7万</td></tr><tr><td class="lb">その他</td><td class="r">14.9万</td></tr></table>
+    </div>
+    <div class="card">
+      <div class="sec-hd">9月末 財務状況<span class="iico" data-tip="9月末時点の残高です。「売掛金」は売ったがまだ入金されていないお金。「借入金」は銀行と鳥澤バンクの合計（この表では内訳なし）。「純資産」は会社の元手と利益の積み上げです（在庫は年末に調整）。">i</span></div>
+      <table>
+        <tr><th style="text-align:left;">項目</th><th>9月末</th><th>前月末から</th></tr>
+        <tr><td class="lb">現金・預金</td><td class="r">1,750万</td><td class="r td-r">▲808万</td></tr>
+        <tr><td class="lb">売掛金</td><td class="r">364万</td><td class="r">+60万</td></tr>
+        <tr><td class="lb">借入金（銀行＋鳥澤バンク）</td><td class="r">3,447万</td><td class="r td-g">▲24万</td></tr>
+        <tr class="tfoot"><td>純資産</td><td class="r">▲127万</td><td class="r">▲803万</td></tr>
+      </table>
+      <div class="note">※借入金の銀行・鳥澤バンク別の内訳は、補助科目つき試算表で確認</div>
+    </div>
+  </div>
+  <div class="card mb14">
+      <div class="sec-hd">9月のポイント</div>
+      <div class="ev ev-r"><div class="ev-ttl">仕入908万で今期最大の赤字（▲803万）</div>売上368万に対し仕入が大きく先行。翌10月の売上997万の仕込みと考えられる。</div>
+      <div class="ev ev-o"><div class="ev-ttl">広告宣伝・販促65万で今期最多</div>販促に力を入れた月。</div>
+      <div class="ev ev-b"><div class="ev-ttl">現金預金が1,750万に減少</div>仕入の支払いで手元のお金が減った。</div>
+      <div class="ev ev-r"><div class="ev-ttl">9月末の純資産が▲127万（一時的なマイナス）</div>1月からの赤字の合計が元手を上回った状態。在庫は年末に調整するため途中の数字だが、10月の黒字で479万に戻った。</div>
+  </div>
+</div>
+</div>
+
+<!-- ══════════════════════ 10月 単月（2026-12-02追加） ══════════════════════ -->
+<div id="m10" class="panel">
+<div class="wrap">
+  <div class="kpi4">
+    <div class="kpi nv"><div class="kl">10月 売上<span class="iico" data-tip="10月に売った金額（税抜き・値引き後）です。前年の10月と比べて、増えたか減ったかがわかります。">i</span></div><div class="kv">997万円</div><div class="ks">前年同月 783万 → 127%</div></div>
+    <div class="kpi gn"><div class="kl">売上総利益（粗利）<span class="iico" data-tip="売上から、その月に仕入れた金額を引いたものです。在庫は年末にまとめて調整するので、仕入が多い月はマイナスに見えることがあります。">i</span></div><div class="kv">791万円</div><div class="ks">仕入 206万｜前年同月 752万</div></div>
+    <div class="kpi or"><div class="kl">販管費<span class="iico" data-tip="人件費・家賃・接待費など、会社を動かすためにかかった経費の合計です。">i</span></div><div class="kv">239万円</div><div class="ks">前年同月 266万</div></div>
+    <div class="kpi gn"><div class="kl">最終損益<span class="iico" data-tip="粗利から販管費を引き、本業以外の収入や支払利息も足し引きした、その月の最後の利益です。">i</span></div><div class="kv">606万円</div><div class="ks">前年同月 487万｜1月からの合計 ▲1,084万</div></div>
+  </div>
+  <div class="g3">
+    <div class="card">
+      <div class="sec-hd">10月の損益（前年同月と比べて）<span class="iico" data-tip="今期と前年の同じ月を並べています。▲は赤字です。">i</span></div>
+      <table>
+        <tr><th style="text-align:left;">項目</th><th>今期10月</th><th>前年10月</th><th>差</th></tr>
+        <tr><td class="lb">売上</td><td class="r">997万</td><td class="r">783万</td><td class="r td-g">+214万</td></tr>
+        <tr><td class="lb">仕入</td><td class="r">206万</td><td class="r">—</td><td class="r">—</td></tr>
+        <tr><td class="lb">売上総利益</td><td class="r ">791万</td><td class="r">752万</td><td class="r td-g">+40万</td></tr>
+        <tr><td class="lb">販管費</td><td class="r">239万</td><td class="r">266万</td><td class="r td-g">▲27万</td></tr>
+        <tr><td class="lb">営業損益</td><td class="r ">553万</td><td class="r">485万</td><td class="r">—</td></tr>
+        <tr><td class="lb">本業以外の収入</td><td class="r">54万</td><td class="r">—</td><td class="r">—</td></tr>
+        <tr><td class="lb">支払利息</td><td class="r">1万</td><td class="r">—</td><td class="r">—</td></tr>
+        <tr class="tfoot"><td>最終損益</td><td class="r">606万</td><td class="r">487万</td><td class="r">+118万</td></tr>
+      </table>
+    </div>
+    <div class="card">
+      <div class="sec-hd">販管費の内訳（合計239万円）<span class="iico" data-tip="10月にかかった経費を、多い順に並べています。">i</span></div>
+      <canvas id="m10_sga" height="200"></canvas>
+      <table style="margin-top:10px;"><tr><td class="lb">給料・賞与</td><td class="r">119.0万</td></tr><tr><td class="lb">広告宣伝・販促</td><td class="r">42.8万</td></tr><tr><td class="lb">旅費交通費</td><td class="r">19.2万</td></tr><tr><td class="lb">支払手数料</td><td class="r">16.3万</td></tr><tr><td class="lb">接待交際費</td><td class="r">10.5万</td></tr><tr><td class="lb">運賃</td><td class="r">9.0万</td></tr><tr><td class="lb">雑費</td><td class="r">5.2万</td></tr><tr><td class="lb">消耗品費</td><td class="r">4.7万</td></tr><tr><td class="lb">その他</td><td class="r">11.8万</td></tr></table>
+    </div>
+    <div class="card">
+      <div class="sec-hd">10月末 財務状況<span class="iico" data-tip="10月末時点の残高です。「売掛金」は売ったがまだ入金されていないお金。「借入金」は銀行と鳥澤バンクの合計（この表では内訳なし）。「純資産」は会社の元手と利益の積み上げです（在庫は年末に調整）。">i</span></div>
+      <table>
+        <tr><th style="text-align:left;">項目</th><th>10月末</th><th>前月末から</th></tr>
+        <tr><td class="lb">現金・預金</td><td class="r">2,343万</td><td class="r td-g">+593万</td></tr>
+        <tr><td class="lb">売掛金</td><td class="r">992万</td><td class="r">+628万</td></tr>
+        <tr><td class="lb">借入金（銀行＋鳥澤バンク）</td><td class="r">4,023万</td><td class="r td-r">+576万</td></tr>
+        <tr class="tfoot"><td>純資産</td><td class="r">479万</td><td class="r">+606万</td></tr>
+      </table>
+      <div class="note">※借入金の銀行・鳥澤バンク別の内訳は、補助科目つき試算表で確認</div>
+    </div>
+  </div>
+  <div class="card mb14">
+      <div class="sec-hd">10月のポイント</div>
+      <div class="ev ev-g"><div class="ev-ttl">売上997万（3月の998万に並ぶ今期トップ級）・最終損益+606万</div>前年同月783万の127%。9月の仕入が売上になった形。</div>
+      <div class="ev ev-g"><div class="ev-ttl">雑収入54万</div>本業以外の収入が今期いちばん多い月。</div>
+      <div class="ev ev-o"><div class="ev-ttl">借入金を576万増やす</div>借入金は4,023万（期首3,481万）。次の仕入に向けた資金と考えられる。</div>
+  </div>
+</div>
+</div>
+
+<!-- ══════════════════════ 11月 単月（2026-12-02追加） ══════════════════════ -->
+<div id="m11" class="panel">
+<div class="wrap">
+  <div class="ev ev-r mb14"><div class="ev-ttl">11月はまだ締め前です</div>給料・家賃・接待費などがほぼ入っていません。確定した試算表が来たら作り直します。</div>
+  <div class="kpi4">
+    <div class="kpi nv"><div class="kl">11月 売上<span class="iico" data-tip="11月に売った金額（税抜き・値引き後）です。前年の11月と比べて、増えたか減ったかがわかります。">i</span></div><div class="kv">394万円</div><div class="ks">前年同月 229万 → 172%</div></div>
+    <div class="kpi rd"><div class="kl">売上総利益（粗利）<span class="iico" data-tip="売上から、その月に仕入れた金額を引いたものです。在庫は年末にまとめて調整するので、仕入が多い月はマイナスに見えることがあります。">i</span></div><div class="kv">▲151万円</div><div class="ks">仕入 546万｜前年同月 ▲913万</div></div>
+    <div class="kpi or"><div class="kl">販管費<span class="iico" data-tip="人件費・家賃・接待費など、会社を動かすためにかかった経費の合計です。">i</span></div><div class="kv">16万円</div><div class="ks">前年同月 256万｜※締め前</div></div>
+    <div class="kpi rd"><div class="kl">最終損益<span class="iico" data-tip="粗利から販管費を引き、本業以外の収入や支払利息も足し引きした、その月の最後の利益です。">i</span></div><div class="kv">▲168万円</div><div class="ks">前年同月 ▲1,170万｜1月からの合計 ▲1,253万</div></div>
+  </div>
+  <div class="g3">
+    <div class="card">
+      <div class="sec-hd">11月の損益（前年同月と比べて）<span class="iico" data-tip="今期と前年の同じ月を並べています。▲は赤字です。">i</span></div>
+      <table>
+        <tr><th style="text-align:left;">項目</th><th>今期11月</th><th>前年11月</th><th>差</th></tr>
+        <tr><td class="lb">売上</td><td class="r">394万</td><td class="r">229万</td><td class="r td-g">+165万</td></tr>
+        <tr><td class="lb">仕入</td><td class="r">546万</td><td class="r">—</td><td class="r">—</td></tr>
+        <tr><td class="lb">売上総利益</td><td class="r td-r">▲151万</td><td class="r">▲913万</td><td class="r td-g">+761万</td></tr>
+        <tr><td class="lb">販管費</td><td class="r">16万</td><td class="r">256万</td><td class="r td-g">▲239万</td></tr>
+        <tr><td class="lb">営業損益</td><td class="r td-r">▲168万</td><td class="r">▲1,168万</td><td class="r">—</td></tr>
+        <tr><td class="lb">本業以外の収入</td><td class="r">0万</td><td class="r">—</td><td class="r">—</td></tr>
+        <tr><td class="lb">支払利息</td><td class="r">1万</td><td class="r">—</td><td class="r">—</td></tr>
+        <tr class="tfoot"><td>最終損益</td><td class="r">▲168万</td><td class="r">▲1,170万</td><td class="r">+1,001万</td></tr>
+      </table>
+    </div>
+    <div class="card">
+      <div class="sec-hd">販管費の内訳（合計16万円）<span class="iico" data-tip="11月にかかった経費を、多い順に並べています。">i</span></div>
+      <canvas id="m11_sga" height="200"></canvas>
+      <table style="margin-top:10px;"><tr><td class="lb">法定福利費</td><td class="r">13.2万</td></tr><tr><td class="lb">事務用品費</td><td class="r">1.4万</td></tr><tr><td class="lb">雑費</td><td class="r">1.1万</td></tr><tr><td class="lb">支払手数料</td><td class="r">0.6万</td></tr></table>
+    </div>
+    <div class="card">
+      <div class="sec-hd">11月末 財務状況<span class="iico" data-tip="11月末時点の残高です。「売掛金」は売ったがまだ入金されていないお金。「借入金」は銀行と鳥澤バンクの合計（この表では内訳なし）。「純資産」は会社の元手と利益の積み上げです（在庫は年末に調整）。">i</span></div>
+      <table>
+        <tr><th style="text-align:left;">項目</th><th>11月末</th><th>前月末から</th></tr>
+        <tr><td class="lb">現金・預金</td><td class="r">2,440万</td><td class="r td-g">+98万</td></tr>
+        <tr><td class="lb">売掛金</td><td class="r">697万</td><td class="r">▲295万</td></tr>
+        <tr><td class="lb">借入金（銀行＋鳥澤バンク）</td><td class="r">4,023万</td><td class="r td-g">±0</td></tr>
+        <tr class="tfoot"><td>純資産</td><td class="r">311万</td><td class="r">▲168万</td></tr>
+      </table>
+      <div class="note">※借入金の銀行・鳥澤バンク別の内訳は、補助科目つき試算表で確認</div>
+    </div>
+  </div>
+  <div class="card mb14">
+      <div class="sec-hd">11月のポイント</div>
+      <div class="ev ev-r"><div class="ev-ttl">まだ締め前の数字</div>給料・家賃・接待費などがほぼ入っていないため、販管費16万は実際より大幅に少ない。確定後に見直し。</div>
+      <div class="ev ev-o"><div class="ev-ttl">仕入546万に対し売上394万</div>この時点では粗利▲151万。</div>
+      <div class="ev ev-b"><div class="ev-ttl">売掛金を295万回収</div>10月の売上の入金が進み、売掛金は697万に。</div>
   </div>
 </div>
 </div>
@@ -750,7 +1163,7 @@ tr:nth-child(even) td{background:#fafafa;}
 
 <div class="footer">
   データ出典：令和8年1〜11月残高推移表・1・2・3月試算表（エプソン会計ソフト）・第35期決算書（令和7年12月期）<br>
-  月次粗利は年間粗利率25.1%による推計値。販管費の月次は計上タイミングにより変動あり（Q1月平均195万が実態に近い）。<br>
+  1〜3月単月タブの粗利は年間粗利率25.1%による推計値（4月時点）。4〜11月は残高推移表の実数（在庫は年末調整）。販管費の月次は計上タイミングにより変動あり（Q1月平均195万が実態に近い）。<br>
   作成：JGT CFOスタッフ（AI）｜最終更新：令和8年12月2日｜次回更新：12月確定・決算後
 </div>
 
@@ -903,6 +1316,14 @@ new Chart(document.getElementById('ytd_bs'),{type:'line',data:{labels:['12月末
   {label:'現金・預金',data:[1730,1944,1726,2160,2971,2323,1863,1633,2558,1750,2343,2440],borderColor:C.gn,backgroundColor:C.gn,borderWidth:2.5,pointRadius:4,tension:.25},
   {label:'借入金（銀行＋鳥澤バンク）',data:[3481,3657,4057,4030,4026,3282,2758,2785,3471,3447,4023,4023],borderColor:C.or,backgroundColor:C.or,borderWidth:2.5,pointRadius:4,tension:.25}
 ]},options:{responsive:true,aspectRatio:isMobile?1.3:1.8,plugins:{legend:{position:'top',labels:{font:{size:11},boxWidth:12}},tooltip:{callbacks:{label:c=>`${c.dataset.label}：${c.parsed.y.toLocaleString()}万円`}}},scales:{y:{beginAtZero:true,ticks:{callback:v=>v.toLocaleString()+'万'},grid:{color:'rgba(0,0,0,.04)'}},x:{grid:{display:false}}}}});
+})();
+
+// ── 4〜11月 単月の販管費ドーナツ（2026-12-02追加） ──
+(function(){
+const D={"4": [["給料・賞与", "広告宣伝・販促", "賃借料", "運賃", "雑費", "法定福利費", "接待交際費", "支払手数料", "その他"], [119.0, 30.9, 26.2, 20.4, 16.3, 13.6, 12.8, 10.0, 24.1]], "5": [["給料・賞与", "広告宣伝・販促", "接待交際費", "支払保険料", "賃借料", "運賃", "旅費交通費", "雑費", "その他"], [119.0, 36.1, 18.4, 18.3, 13.6, 7.9, 7.3, 4.8, 17.5]], "6": [["給料・賞与", "賃借料", "法定福利費", "広告宣伝・販促", "消耗品費", "租税公課", "接待交際費", "旅費交通費", "その他"], [119.0, 41.1, 40.8, 40.6, 28.1, 11.5, 11.3, 11.1, 37.1]], "7": [["給料・賞与", "広告宣伝・販促", "旅費交通費", "法定福利費", "接待交際費", "雑費", "運賃", "支払手数料", "その他"], [119.0, 48.2, 18.6, 12.8, 11.2, 8.5, 5.9, 4.5, 19.1]], "8": [["給料・賞与", "広告宣伝・販促", "支払保険料", "接待交際費", "法定福利費", "旅費交通費", "雑費", "車両関連費", "その他"], [192.0, 26.9, 18.1, 16.3, 12.8, 12.6, 5.1, 4.5, 15.8]], "9": [["給料・賞与", "広告宣伝・販促", "法定福利費", "賃借料", "接待交際費", "旅費交通費", "運賃", "支払保険料", "その他"], [119.0, 64.9, 24.5, 12.6, 9.0, 7.0, 6.7, 4.7, 14.9]], "10": [["給料・賞与", "広告宣伝・販促", "旅費交通費", "支払手数料", "接待交際費", "運賃", "雑費", "消耗品費", "その他"], [119.0, 42.8, 19.2, 16.3, 10.5, 9.0, 5.2, 4.7, 11.8]], "11": [["法定福利費", "事務用品費", "雑費", "支払手数料"], [13.2, 1.4, 1.1, 0.6]]};
+const P=["#1e3a5f", "#2d5a8a", "#3d7abf", "#b86200", "#ba2b1e", "#d94f42", "#4a90d9", "#6b93c4", "#888"];
+Object.keys(D).forEach(k=>{const [l,d]=D[k];const t=d.reduce((a,b)=>a+b,0);
+new Chart(document.getElementById('m'+k+'_sga'),{type:'doughnut',data:{labels:l,datasets:[{data:d,backgroundColor:P.slice(0,d.length),borderWidth:2,borderColor:'#fff'}]},options:{responsive:true,plugins:{legend:{position:isMobile?'bottom':'right',labels:{font:{size:10},padding:5,boxWidth:11}},tooltip:{callbacks:{label:c=>`${c.label}：${c.parsed.toLocaleString()}万（${Math.round(c.parsed/t*100)}%）`}}}}});});
 })();
 </script>
 </body>
